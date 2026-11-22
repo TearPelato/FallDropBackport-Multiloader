@@ -256,5 +256,9 @@ public class CommonBlockTagsProvider extends IntrinsicHolderTagsProvider<Block> 
                 .add(Blocks.STONE)
                 .add(Blocks.DEEPSLATE);
 
+        tag(ModTags.Blocks.JUKEBOX_CONTAINERS)
+                .add(Blocks.CHEST)
+                .add(Blocks.TRAPPED_CHEST)
+                .addOptionalTag(BlockTags.COPPER_CHESTS);
     }
 }

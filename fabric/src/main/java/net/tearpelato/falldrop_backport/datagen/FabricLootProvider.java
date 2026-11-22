@@ -190,6 +190,7 @@ public class FabricLootProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.POLISHED_CALCITE_BRICK_WALL.get());
 
         dropSelf(ModBlocks.CALCITE_PILLAR.get());
+        dropSelf(ModBlocks.CHISELED_SOULSHALE.get());
 
     }
 }

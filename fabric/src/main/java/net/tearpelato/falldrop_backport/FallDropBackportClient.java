@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
@@ -21,16 +22,14 @@ import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.tearpelato.falldrop_backport.client.item.ExplorerMapItemModel;
+import net.tearpelato.falldrop_backport.client.jukebox.container.JukeboxScreen;
 import net.tearpelato.falldrop_backport.entity.client.CushionModel;
 import net.tearpelato.falldrop_backport.entity.client.FrostbiteModel;
 import net.tearpelato.falldrop_backport.entity.client.ModModelLayerLocations;
 import net.tearpelato.falldrop_backport.entity.client.custom.Frostbite;
 import net.tearpelato.falldrop_backport.entity.renderer.CushionRenderer;
 import net.tearpelato.falldrop_backport.entity.renderer.FrostbiteRenderer;
-import net.tearpelato.falldrop_backport.init.ModBlockEntities;
-import net.tearpelato.falldrop_backport.init.ModEntities;
-import net.tearpelato.falldrop_backport.init.ModParticleTypes;
-import net.tearpelato.falldrop_backport.init.ModWoodType;
+import net.tearpelato.falldrop_backport.init.*;
 import net.tearpelato.falldrop_backport.particle.FreezingParticle;
 import net.tearpelato.falldrop_backport.particle.PoplarParticles;
 
@@ -65,6 +64,7 @@ public class FallDropBackportClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.SIGN.get(), StandingSignRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.HANGING_SIGN.get(), HangingSignRenderer::new);
 
+        MenuScreens.register(ModMenuTypes.JUKEBOX_MENU.get(), JukeboxScreen::new);
 
         Sheets.createSignSprite(ModWoodType.POPLAR);
         Sheets.createHangingSignSprite(ModWoodType.POPLAR);

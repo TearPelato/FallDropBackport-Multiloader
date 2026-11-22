@@ -18,6 +18,9 @@ public class ModTags {
         public static final TagKey<Block> LARGE_ICICLE_REPLACEABLE = createTag("large_icicle_replaceables");
         public static final TagKey<Block> ICE_CAVE_ORE_REPLACEABLES = createTag("ice_cave_ore_replaceables");
         public static final TagKey<Block> BLOCKS_FLUID_FLOW = createTag("blocks_fluid_flow");
+        public static final TagKey<Block> JUKEBOX_CONTAINERS = createTag("jukebox_containers");
+
+
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK,Constants.vanilla(name));

@@ -21,6 +21,7 @@ public class FallDropBackportDatagen implements DataGeneratorEntrypoint {
         pack.addProvider((FabricDataGenerator.Pack.Factory<CraftCoreModelGenerator>) output ->
                 new CraftCoreModelGenerator(output,Constants.MOD_ID).add(CommonModelProvider::new));
         pack.addProvider(FabricLootProvider::new);
+        pack.addProvider(FabricEntityLootProvider::new);
         pack.addProvider(CommonBlockTagsProvider::new);
         pack.addProvider(CommonRecipeProvider.Runner::new);
         pack.addProvider(CommonItemTagsProvider::new);

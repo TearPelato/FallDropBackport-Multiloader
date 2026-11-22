@@ -223,6 +223,7 @@ public class CommonModelProvider extends CoreGenerator {
         this.createIcicle();
         blockModels.createAxisAlignedPillarBlock(ModBlocks.CALCITE_PILLAR.get(), TexturedModel.COLUMN);
         blockModels.createTrivialCube(ModBlocks.CHISELED_PACKED_ICE.get());
+        blockModels.createTrivialCube(ModBlocks.CHISELED_SOULSHALE.get());
 
         blockModels.woodProvider(ModBlocks.POPLAR_LOG.get()).logWithHorizontal(ModBlocks.POPLAR_LOG.get()).wood(ModBlocks.POPLAR_WOOD.get());
         blockModels.woodProvider(ModBlocks.STRIPPED_POPLAR_LOG.get()).logWithHorizontal(ModBlocks.STRIPPED_POPLAR_LOG.get()).wood(ModBlocks.STRIPPED_POPLAR_WOOD.get());
@@ -242,6 +243,7 @@ public class CommonModelProvider extends CoreGenerator {
         blockModels.registerSimpleItemModel(ModBlocks.SNOW_BRICKS.get(),Constants.vanilla("block/snow_bricks"));
         blockModels.registerSimpleItemModel(ModBlocks.PACKED_ICE_BRICKS.get(),Constants.vanilla("block/packed_ice_bricks"));
         blockModels.registerSimpleItemModel(ModBlocks.CHISELED_PACKED_ICE.get(),Constants.vanilla("block/chiseled_packed_ice"));
+        blockModels.registerSimpleItemModel(ModBlocks.CHISELED_SOULSHALE.get(),Constants.vanilla("block/chiseled_soulshale"));
 
 
         blockModels.family(Blocks.CALCITE)

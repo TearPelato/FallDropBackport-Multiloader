@@ -333,7 +333,8 @@ public class ModBlocks {
 
     public static final ObjectRegistries<Block> CALCITE_PILLAR = registerCopy("calcite_pillar", Blocks.CALCITE, RotatedPillarBlock::new);
 
-
+    public static final ObjectRegistries<Block> CHISELED_SOULSHALE = ObjectRegistries.registerBlock(Constants.vanilla("chiseled_soulshale"),
+            properties -> new Block(properties.destroyTime(2.5F).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
 
 
     private static <T extends Block> ObjectRegistries<T> registerCopy(String name, Supplier<? extends Block> copyFrom,

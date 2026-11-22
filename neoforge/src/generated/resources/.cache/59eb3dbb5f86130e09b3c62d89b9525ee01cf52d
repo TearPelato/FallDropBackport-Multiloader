@@ -1,4 +1,4 @@
-// 26.1.2	2026-11-14T16:19:59.9904796	Loot Tables
+// 26.1.2	2026-11-21T17:16:48.6586496	Loot Tables
 7385d356257562d1c41502b38c311d04edfcb1cf data/minecraft/loot_table/blocks/black_concrete_slab.json
 fe4d3af49e614d177bf04ceb08767dcbb1434019 data/minecraft/loot_table/blocks/black_concrete_stairs.json
 f0233c6a4e76ea7838e39b521616c883712fe536 data/minecraft/loot_table/blocks/black_wool_slab.json
@@ -17,6 +17,7 @@ d6369792fe830d0c75eac26bc6f3bf1695a5be38 data/minecraft/loot_table/blocks/calcit
 991bdb4e75526b551cb8898fa383de6dc9879205 data/minecraft/loot_table/blocks/calcite_stairs.json
 695b6f4e20466d63813ecbac1f62730c6152f454 data/minecraft/loot_table/blocks/calcite_wall.json
 980e405400b3339962cd76f2e5cf7af97fc942e8 data/minecraft/loot_table/blocks/chiseled_packed_ice.json
+3f2a13a44fb59aa028d27ad9db8cbb5a465dbcc6 data/minecraft/loot_table/blocks/chiseled_soulshale.json
 13532591964e3b31fea3d24c01b9a4f0a1dd9dd2 data/minecraft/loot_table/blocks/cyan_concrete_slab.json
 8fe53ae06fee6e91f34a5a0af2598cbff282ee5e data/minecraft/loot_table/blocks/cyan_concrete_stairs.json
 f52e05b3f794aba170ef28d0770cc8e812812024 data/minecraft/loot_table/blocks/cyan_wool_slab.json
@@ -114,3 +115,4 @@ d5c5925950b7c80d702180224af46f8bbd238bfd data/minecraft/loot_table/blocks/yellow
 3f19eaeee53caa0fe3c7d0806625936f304a074c data/minecraft/loot_table/blocks/yellow_poplar_leaves.json
 c277844b85ea378670570221484681561b35f4a1 data/minecraft/loot_table/blocks/yellow_wool_slab.json
 72ad69202c5d0c01d54173bb0c3d0b2c3ee27ea0 data/minecraft/loot_table/blocks/yellow_wool_stairs.json
+84e279020d997c95125f029aebeae111309e4cb0 data/minecraft/loot_table/entities/frostbite.json

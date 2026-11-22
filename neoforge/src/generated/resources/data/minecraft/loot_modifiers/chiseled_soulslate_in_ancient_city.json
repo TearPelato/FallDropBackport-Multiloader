@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:add_itemstack",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/ancient_city"
+    }
+  ],
+  "item": "minecraft:chiseled_soulshale",
+  "priority": 0
+}

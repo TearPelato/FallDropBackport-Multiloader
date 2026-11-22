@@ -14,12 +14,19 @@ public class FreezingMobEffect extends MobEffect {
         super(category, color, ModParticleTypes.freezing());
     }
 
-    public boolean applyEffectTick(final ServerLevel serverLevel, final LivingEntity mob, final int amplification) {
-        mob.setTicksFrozen(1);
+    public boolean applyEffectTick(final ServerLevel level, final LivingEntity mob, final int amplification) {
+        this.freezeForTicks(mob, 1);
         return true;
     }
 
     public boolean shouldApplyEffectTickThisTick(final int tickCount, final int amplification) {
         return true;
+    }
+
+    public void freezeForTicks(final LivingEntity mob,final int numberOfTicks) {
+        if (mob.canFreeze()) {
+            mob.setTicksFrozen(Math.min(mob.getTicksRequiredToFreeze(), mob.getTicksFrozen() + numberOfTicks));
+        }
+
     }
 }

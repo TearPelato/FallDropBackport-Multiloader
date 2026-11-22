@@ -18,26 +18,27 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer;
 import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.tearpelato.falldrop_backport.client.item.ExplorerMapItemModel;
+import net.tearpelato.falldrop_backport.client.jukebox.container.JukeboxScreen;
 import net.tearpelato.falldrop_backport.entity.client.CushionModel;
 import net.tearpelato.falldrop_backport.entity.client.FrostbiteModel;
 import net.tearpelato.falldrop_backport.entity.client.ModModelLayerLocations;
 import net.tearpelato.falldrop_backport.entity.client.custom.Frostbite;
 import net.tearpelato.falldrop_backport.entity.renderer.CushionRenderer;
 import net.tearpelato.falldrop_backport.entity.renderer.FrostbiteRenderer;
-import net.tearpelato.falldrop_backport.init.ModBlockEntities;
-import net.tearpelato.falldrop_backport.init.ModEntities;
-import net.tearpelato.falldrop_backport.init.ModMapDecorationTypes;
-import net.tearpelato.falldrop_backport.init.ModParticleTypes;
+import net.tearpelato.falldrop_backport.init.*;
 import net.tearpelato.falldrop_backport.particle.FreezingParticle;
 import net.tearpelato.falldrop_backport.particle.PoplarParticles;
 
@@ -63,6 +64,11 @@ public class FallDropBackportClient {
         event.registerBlockEntityRenderer(ModBlockEntities.SIGN.get(), StandingSignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HANGING_SIGN.get(), HangingSignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SHELF.get(), ShelfRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenuTypes.JUKEBOX_MENU.get(), JukeboxScreen::new);
     }
 
     @SubscribeEvent
@@ -96,6 +102,11 @@ public class FallDropBackportClient {
         event.registerSpriteSet(ModParticleTypes.ORANGE_POPLAR_LEAVES.get(), PoplarParticles.PoplarProvider::new);
         event.registerSpriteSet(ModParticleTypes.YELLOW_POPLAR_LEAVES.get(), PoplarParticles.PoplarProvider::new);
         event.registerSpriteSet(ModParticleTypes.FREEZING.get(), FreezingParticle.Provider::new);
+    }
+
+    @SubscribeEvent
+    public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent event) {
+        event.getBuilder().addMix(Potions.AWKWARD, ModItems.ICE_BALL.get(), ModPotions.FREEZING.holder());
     }
 
     @SubscribeEvent

@@ -9,6 +9,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.falldrop_backport.init.*;
+import net.tearpelato.falldrop_backport.neoforge.init.ModLootModifiers;
 
 @Mod(Constants.MOD_ID)
 public class FallDropBackport {
@@ -30,6 +31,9 @@ public class FallDropBackport {
         ModEntityDataSerializer.init();
         ModFeatures.init();
         ModMaterialConditions.init();
+        ModMenuTypes.init();
+        ModPotions.init();
+        ModLootModifiers.init(eventBus);
 
 
 

@@ -120,7 +120,7 @@
   "block.minecraft.chiseled_packed_ice": "Chiseled Packed Ice",
   "block.minecraft.ice_crystal": "Ice Crystal",
   "block.minecraft.brittle_ice": "Brittle Ice",
-
+  "block.minecraft.chiseled_soulshale": "Chiseled Soulshale",
 
   "item.minecraft.poplar_sign": "Poplar Sign",
   "item.minecraft.poplar_hanging_sign": "Poplar Hanging Sign",
@@ -198,5 +198,10 @@
   "stat.falldrop_backport.sleep_in_straw_bed": "Times Slept in a Straw Bed",
   "jukebox_song.minecraft.flurry": "Flurry",
   "advancements.adventure.what_goes_around_comes_around.title": "What Goes Around Comes Around",
-  "advancements.adventure.what_goes_around_comes_around.description": "Kill a Frostbite using an Ice Ball"
+  "advancements.adventure.what_goes_around_comes_around.description": "Kill a Frostbite using an Ice Ball",
+  "effect.minecraft.freezing": "Freezing",
+  "item.minecraft.potion.effect.freezing": "Potion of Freezing",
+  "item.minecraft.splash_potion.effect.freezing": "Splash Potion of Freezing",
+  "item.minecraft.lingering_potion.effect.freezing": "Lingering Potion of Freezing",
+  "item.minecraft.tipped_arrow.effect.freezing": "Arrow of Freezing"
 }

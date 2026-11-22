@@ -71,22 +71,20 @@ public final class SpeleothemUtils {
         }
     }
 
-    private static BlockState createPointedState(Block pointedBlock, Direction tip, int indexFromTip, int totalHeight, boolean merged) {
+    private static BlockState createPointedState(Block pointedBlock, Direction tip,
+                                                 int indexFromBase, int totalHeight, boolean merged) {
         BlockState state = pointedBlock.defaultBlockState();
-        if (state.hasProperty(ModBlockStateProperties.SPELEOTHEM_THICKNESS)) {
-            SpeleothemThickness thickness;
 
-            if (totalHeight == 1) {
-                thickness = merged ? SpeleothemThickness.TIP_MERGE : SpeleothemThickness.TIP;
-            } else if (indexFromTip == 0) {
-                thickness = merged ? SpeleothemThickness.TIP_MERGE : SpeleothemThickness.TIP;
-            } else if (indexFromTip == 1) {
-                thickness = SpeleothemThickness.FRUSTUM;
-            } else if (indexFromTip == totalHeight - 1) {
-                thickness = SpeleothemThickness.BASE;
-            } else {
-                thickness = SpeleothemThickness.MIDDLE;
-            }
+        boolean isTip     = indexFromBase == totalHeight - 1;
+        boolean isFrustum = !isTip && totalHeight >= 2 && indexFromBase == totalHeight - 2;
+        boolean isBase    = !isTip && !isFrustum && totalHeight >= 3 && indexFromBase == 0;
+
+        if (state.hasProperty(ModBlockStateProperties.SPELEOTHEM_THICKNESS)) {
+            SpeleothemThickness thickness =
+                    isTip ? (merged ? SpeleothemThickness.TIP_MERGE : SpeleothemThickness.TIP)
+                            : isFrustum ? SpeleothemThickness.FRUSTUM
+                            : isBase ? SpeleothemThickness.BASE
+                            : SpeleothemThickness.MIDDLE;
 
             state = state.setValue(ModBlockStateProperties.SPELEOTHEM_THICKNESS, thickness);
 
@@ -98,23 +96,18 @@ public final class SpeleothemUtils {
                 state = state.setValue(BlockStateProperties.WATERLOGGED, false);
             }
 
+            if (state.hasProperty(BlockStateProperties.ATTACHED)) {
+                state = state.setValue(BlockStateProperties.ATTACHED, indexFromBase == 0);
+            }
             return state;
         }
 
         if (state.hasProperty(BlockStateProperties.DRIPSTONE_THICKNESS)) {
-            DripstoneThickness thickness;
-
-            if (totalHeight == 1) {
-                thickness = merged ? DripstoneThickness.TIP_MERGE : DripstoneThickness.TIP;
-            } else if (indexFromTip == 0) {
-                thickness = merged ? DripstoneThickness.TIP_MERGE : DripstoneThickness.TIP;
-            } else if (indexFromTip == 1) {
-                thickness = DripstoneThickness.FRUSTUM;
-            } else if (indexFromTip == totalHeight - 1) {
-                thickness = DripstoneThickness.BASE;
-            } else {
-                thickness = DripstoneThickness.MIDDLE;
-            }
+            DripstoneThickness thickness =
+                    isTip ? (merged ? DripstoneThickness.TIP_MERGE : DripstoneThickness.TIP)
+                            : isFrustum ? DripstoneThickness.FRUSTUM
+                            : isBase ? DripstoneThickness.BASE
+                            : DripstoneThickness.MIDDLE;
 
             return state
                     .setValue(BlockStateProperties.VERTICAL_DIRECTION, tip)
