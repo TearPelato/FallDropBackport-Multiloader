@@ -1,7 +1,12 @@
 package net.tearpelato.falldrop_backport;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
 
 public class Constants {
@@ -17,5 +22,13 @@ public class Constants {
 
     public static Identifier vanilla(String path) {
         return Identifier.withDefaultNamespace(path);
+    }
+
+    public static ResourceKey<Item> getItemKey(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).get();
+    }
+
+    public static ResourceKey<Block> getBlockKey(Block block) {
+        return BuiltInRegistries.BLOCK.getResourceKey(block).get();
     }
 }

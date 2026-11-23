@@ -1,9 +1,10 @@
 package net.tearpelato.falldrop_backport.init;
 
 import com.google.common.collect.ImmutableList;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Noises;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
@@ -13,7 +14,7 @@ import java.util.List;
 
 public class ModSurfaceRules {
 
-    public static SurfaceRules.RuleSource makeRules() {
+    public static SurfaceRules.RuleSource makeRules(HolderGetter<Biome> biome) {
         SurfaceRules.RuleSource calcite = SurfaceRules.state(Blocks.CALCITE.defaultBlockState());
         SurfaceRules.RuleSource packedIce = SurfaceRules.state(Blocks.PACKED_ICE.defaultBlockState());
         SurfaceRules.RuleSource stone = SurfaceRules.state(Blocks.STONE.defaultBlockState());
@@ -28,7 +29,7 @@ public class ModSurfaceRules {
 
         return SurfaceRules.sequence(
                 SurfaceRules.ifTrue(
-                        SurfaceRules.isBiome(ModBiomes.ICE_CAVES),
+                        SurfaceRules.isBiome(biome,ModBiomes.ICE_CAVES),
                         SurfaceRules.sequence(
                                 bedrock(),
                                 iceCaveBands,
@@ -59,4 +60,10 @@ public class ModSurfaceRules {
         builder.add(original);
         return SurfaceRules.sequence(builder.build().toArray(SurfaceRules.RuleSource[]::new));
     }
+
+    public static SurfaceRules.RuleSource mergedWith(HolderGetter<Biome> biomes,
+                                                     SurfaceRules.RuleSource original) {
+        return SurfaceRules.sequence(makeRules(biomes), original);
+    }
+
 }

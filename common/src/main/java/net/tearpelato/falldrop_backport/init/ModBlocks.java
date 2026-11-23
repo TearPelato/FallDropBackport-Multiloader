@@ -4,8 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -28,90 +27,90 @@ public class ModBlocks {
     public static final List<ObjectRegistries<? extends Block>> BLOCKS = new ArrayList<>();
 
     //WoolSet
-    public static final ObjectRegistries<Block> WHITE_WOOL_STAIRS = registerCopy("white_wool_stairs", Blocks.WHITE_WOOL,
-            properties -> new ModStairBlock(Blocks.WHITE_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> LIGHT_GRAY_WOOL_STAIRS = registerCopy("light_gray_wool_stairs", Blocks.LIGHT_GRAY_WOOL,
-            properties -> new ModStairBlock(Blocks.LIGHT_GRAY_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> GRAY_WOOL_STAIRS = registerCopy("gray_wool_stairs", Blocks.GRAY_WOOL,
-            properties -> new ModStairBlock(Blocks.GRAY_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> BLACK_WOOL_STAIRS = registerCopy("black_wool_stairs", Blocks.BLACK_WOOL,
-            properties -> new ModStairBlock(Blocks.BLACK_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> BROWN_WOOL_STAIRS = registerCopy("brown_wool_stairs", Blocks.BROWN_WOOL,
-            properties -> new ModStairBlock(Blocks.BROWN_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> RED_WOOL_STAIRS = registerCopy("red_wool_stairs", Blocks.RED_WOOL,
-            properties -> new ModStairBlock(Blocks.RED_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> ORANGE_WOOL_STAIRS = registerCopy("orange_wool_stairs", Blocks.ORANGE_WOOL,
-            properties -> new ModStairBlock(Blocks.ORANGE_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> YELLOW_WOOL_STAIRS = registerCopy("yellow_wool_stairs", Blocks.YELLOW_WOOL,
-            properties -> new ModStairBlock(Blocks.YELLOW_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> LIME_WOOL_STAIRS = registerCopy("lime_wool_stairs", Blocks.LIME_WOOL,
-            properties -> new ModStairBlock(Blocks.LIME_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> GREEN_WOOL_STAIRS = registerCopy("green_wool_stairs", Blocks.GREEN_WOOL,
-            properties -> new ModStairBlock(Blocks.GREEN_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> CYAN_WOOL_STAIRS = registerCopy("cyan_wool_stairs", Blocks.CYAN_WOOL,
-            properties -> new ModStairBlock(Blocks.CYAN_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> LIGHT_BLUE_WOOL_STAIRS = registerCopy("light_blue_wool_stairs", Blocks.LIGHT_BLUE_WOOL,
-            properties -> new ModStairBlock(Blocks.LIGHT_BLUE_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> BLUE_WOOL_STAIRS = registerCopy("blue_wool_stairs", Blocks.BLUE_WOOL,
-            properties -> new ModStairBlock(Blocks.BLUE_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> PURPLE_WOOL_STAIRS = registerCopy("purple_wool_stairs", Blocks.PURPLE_WOOL,
-            properties -> new ModStairBlock(Blocks.PURPLE_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> MAGENTA_WOOL_STAIRS = registerCopy("magenta_wool_stairs", Blocks.MAGENTA_WOOL,
-            properties -> new ModStairBlock(Blocks.MAGENTA_WOOL.defaultBlockState(), properties));
-    public static final ObjectRegistries<Block> PINK_WOOL_STAIRS = registerCopy("pink_wool_stairs", Blocks.PINK_WOOL,
-            properties -> new ModStairBlock(Blocks.PINK_WOOL.defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> WHITE_WOOL_STAIRS = registerCopy("white_wool_stairs", Blocks.WOOL.white(),
+            properties -> new ModStairBlock(Blocks.WOOL.white().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> LIGHT_GRAY_WOOL_STAIRS = registerCopy("light_gray_wool_stairs", Blocks.WOOL.lightGray(),
+            properties -> new ModStairBlock(Blocks.WOOL.lightGray().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> GRAY_WOOL_STAIRS = registerCopy("gray_wool_stairs", Blocks.WOOL.gray(),
+            properties -> new ModStairBlock(Blocks.WOOL.gray().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> BLACK_WOOL_STAIRS = registerCopy("black_wool_stairs", Blocks.WOOL.black(),
+            properties -> new ModStairBlock(Blocks.WOOL.black().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> BROWN_WOOL_STAIRS = registerCopy("brown_wool_stairs", Blocks.WOOL.brown(),
+            properties -> new ModStairBlock(Blocks.WOOL.brown().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> RED_WOOL_STAIRS = registerCopy("red_wool_stairs", Blocks.WOOL.red(),
+            properties -> new ModStairBlock(Blocks.WOOL.red().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> ORANGE_WOOL_STAIRS = registerCopy("orange_wool_stairs", Blocks.WOOL.orange(),
+            properties -> new ModStairBlock(Blocks.WOOL.orange().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> YELLOW_WOOL_STAIRS = registerCopy("yellow_wool_stairs", Blocks.WOOL.yellow(),
+            properties -> new ModStairBlock(Blocks.WOOL.yellow().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> LIME_WOOL_STAIRS = registerCopy("lime_wool_stairs", Blocks.WOOL.lime(),
+            properties -> new ModStairBlock(Blocks.WOOL.lime().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> GREEN_WOOL_STAIRS = registerCopy("green_wool_stairs", Blocks.WOOL.green(),
+            properties -> new ModStairBlock(Blocks.WOOL.lime().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> CYAN_WOOL_STAIRS = registerCopy("cyan_wool_stairs", Blocks.WOOL.cyan(),
+            properties -> new ModStairBlock(Blocks.WOOL.cyan().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> LIGHT_BLUE_WOOL_STAIRS = registerCopy("light_blue_wool_stairs", Blocks.WOOL.lightBlue(),
+            properties -> new ModStairBlock(Blocks.WOOL.lightBlue().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> BLUE_WOOL_STAIRS = registerCopy("blue_wool_stairs", Blocks.WOOL.blue(),
+            properties -> new ModStairBlock(Blocks.WOOL.blue().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> PURPLE_WOOL_STAIRS = registerCopy("purple_wool_stairs", Blocks.WOOL.purple(),
+            properties -> new ModStairBlock(Blocks.WOOL.purple().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> MAGENTA_WOOL_STAIRS = registerCopy("magenta_wool_stairs", Blocks.WOOL.magenta(),
+            properties -> new ModStairBlock(Blocks.WOOL.magenta().defaultBlockState(), properties));
+    public static final ObjectRegistries<Block> PINK_WOOL_STAIRS = registerCopy("pink_wool_stairs", Blocks.WOOL.pink(),
+            properties -> new ModStairBlock(Blocks.WOOL.pink().defaultBlockState(), properties));
 
 
-    public static final ObjectRegistries<Block> WHITE_WOOL_SLAB = registerCopy("white_wool_slab",Blocks.WHITE_WOOL,SlabBlock::new);
-    public static final ObjectRegistries<Block> LIGHT_GRAY_WOOL_SLAB = registerCopy("light_gray_wool_slab",Blocks.LIGHT_GRAY_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> GRAY_WOOL_SLAB = registerCopy("gray_wool_slab",Blocks.GRAY_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> BLACK_WOOL_SLAB = registerCopy("black_wool_slab",Blocks.BLACK_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> BROWN_WOOL_SLAB = registerCopy("brown_wool_slab",Blocks.BROWN_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> RED_WOOL_SLAB = registerCopy("red_wool_slab",Blocks.RED_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> ORANGE_WOOL_SLAB = registerCopy("orange_wool_slab",Blocks.ORANGE_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> YELLOW_WOOL_SLAB = registerCopy("yellow_wool_slab",Blocks.YELLOW_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> LIME_WOOL_SLAB = registerCopy("lime_wool_slab",Blocks.LIME_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> GREEN_WOOL_SLAB = registerCopy("green_wool_slab",Blocks.GREEN_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> CYAN_WOOL_SLAB = registerCopy("cyan_wool_slab",Blocks.CYAN_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> LIGHT_BLUE_WOOL_SLAB = registerCopy("light_blue_wool_slab",Blocks.LIGHT_BLUE_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> BLUE_WOOL_SLAB = registerCopy("blue_wool_slab",Blocks.BLUE_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> PURPLE_WOOL_SLAB = registerCopy("purple_wool_slab",Blocks.PURPLE_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> MAGENTA_WOOL_SLAB = registerCopy("magenta_wool_slab",Blocks.MAGENTA_WOOL, SlabBlock::new);
-    public static final ObjectRegistries<Block> PINK_WOOL_SLAB = registerCopy("pink_wool_slab",Blocks.PINK_WOOL, SlabBlock::new);
+    public static final ObjectRegistries<Block> WHITE_WOOL_SLAB = registerCopy("white_wool_slab",Blocks.WOOL.white(),SlabBlock::new);
+    public static final ObjectRegistries<Block> LIGHT_GRAY_WOOL_SLAB = registerCopy("light_gray_wool_slab",Blocks.WOOL.lightGray(), SlabBlock::new);
+    public static final ObjectRegistries<Block> GRAY_WOOL_SLAB = registerCopy("gray_wool_slab",Blocks.WOOL.gray(), SlabBlock::new);
+    public static final ObjectRegistries<Block> BLACK_WOOL_SLAB = registerCopy("black_wool_slab",Blocks.WOOL.black(), SlabBlock::new);
+    public static final ObjectRegistries<Block> BROWN_WOOL_SLAB = registerCopy("brown_wool_slab",Blocks.WOOL.brown(), SlabBlock::new);
+    public static final ObjectRegistries<Block> RED_WOOL_SLAB = registerCopy("red_wool_slab",Blocks.WOOL.red(), SlabBlock::new);
+    public static final ObjectRegistries<Block> ORANGE_WOOL_SLAB = registerCopy("orange_wool_slab",Blocks.WOOL.orange(), SlabBlock::new);
+    public static final ObjectRegistries<Block> YELLOW_WOOL_SLAB = registerCopy("yellow_wool_slab",Blocks.WOOL.yellow(), SlabBlock::new);
+    public static final ObjectRegistries<Block> LIME_WOOL_SLAB = registerCopy("lime_wool_slab",Blocks.WOOL.lime(), SlabBlock::new);
+    public static final ObjectRegistries<Block> GREEN_WOOL_SLAB = registerCopy("green_wool_slab",Blocks.WOOL.green(), SlabBlock::new);
+    public static final ObjectRegistries<Block> CYAN_WOOL_SLAB = registerCopy("cyan_wool_slab",Blocks.WOOL.cyan(), SlabBlock::new);
+    public static final ObjectRegistries<Block> LIGHT_BLUE_WOOL_SLAB = registerCopy("light_blue_wool_slab",Blocks.WOOL.lightBlue(), SlabBlock::new);
+    public static final ObjectRegistries<Block> BLUE_WOOL_SLAB = registerCopy("blue_wool_slab",Blocks.WOOL.blue(), SlabBlock::new);
+    public static final ObjectRegistries<Block> PURPLE_WOOL_SLAB = registerCopy("purple_wool_slab",Blocks.WOOL.purple(), SlabBlock::new);
+    public static final ObjectRegistries<Block> MAGENTA_WOOL_SLAB = registerCopy("magenta_wool_slab",Blocks.WOOL.magenta(), SlabBlock::new);
+    public static final ObjectRegistries<Block> PINK_WOOL_SLAB = registerCopy("pink_wool_slab",Blocks.WOOL.pink(), SlabBlock::new);
 
     //Concrete variants
     public static final ObjectRegistries<Block> WHITE_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("white_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> LIGHT_GRAY_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("light_gray_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> GRAY_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("gray_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> BLACK_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("black_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> BROWN_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("brown_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> RED_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("red_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> ORANGE_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("orange_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> YELLOW_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("yellow_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> LIME_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("lime_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> GREEN_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("green_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> CYAN_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("cyan_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> LIGHT_BLUE_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("light_blue_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> BLUE_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("blue_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> PURPLE_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("purple_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> MAGENTA_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("magenta_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
     public static final ObjectRegistries<Block> PINK_CONCRETE_STAIRS = ObjectRegistries.registerBlock(Constants.vanilla("pink_concrete_stairs"),
-            properties -> new ModStairBlock(Blocks.WHITE_CONCRETE.defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
+            properties -> new ModStairBlock(Blocks.CONCRETE.white().defaultBlockState(), properties.strength(1.8F).sound(SoundType.STONE).ignitedByLava().requiresCorrectToolForDrops()));
 
 
     public static final ObjectRegistries<Block> WHITE_CONCRETE_SLAB = ObjectRegistries.registerBlock(Constants.vanilla("white_concrete_slab"),
@@ -264,7 +263,7 @@ public class ModBlocks {
 
 
     public static final ObjectRegistries<Block> SHELF_MUSHROOM = ObjectRegistries.registerBlock(Constants.vanilla("shelf_mushroom"),
-            properties -> new ShelfMushroomBlock(properties.strength(1.0F).mapColor(MapColor.PLANT).sound(ModSounds.SHELF_MUSHROOM.get()).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            properties -> new ShelfMushroomBlock(properties.strength(1.0F).mapColor(MapColor.PLANT).sound(ModSounds.SHELF_MUSHROOM.get()).noOcclusion().pushReaction(PushReaction.DESTROY).bounceRestitution(0.75F)));
 
     //Ice
     public static final ObjectRegistries<Block> ICICLE = ObjectRegistries.registerBlock(Constants.vanilla("icicle"),
@@ -274,7 +273,7 @@ public class ModBlocks {
             properties -> new IceCrystalBlock(properties.mapColor(MapColor.ICE).sound(ModSounds.ICE_CRYSTAL.get()).instrument(NoteBlockInstrument.CHIME).strength(1.5F, 1.5F).lightLevel((state) -> 4).pushReaction(PushReaction.DESTROY).isRedstoneConductor(Blocks::never).noOcclusion()));
 
     public static final ObjectRegistries<Block> BRITTLE_ICE = ObjectRegistries.registerBlock(Constants.vanilla("brittle_ice"),
-            properties-> new BrittleIceBlock(properties.mapColor(MapColor.ICE).friction(0.98F).strength(0.5F).sound(ModSounds.BRITTLE_ICE.get()).noOcclusion().instrument(NoteBlockInstrument.CHIME).isValidSpawn((state, blockGetter, blockPos, entityType) -> entityType == EntityType.POLAR_BEAR).isRedstoneConductor(Blocks::never).pushReaction(PushReaction.DESTROY)));
+            properties-> new BrittleIceBlock(properties.mapColor(MapColor.ICE).friction(0.98F).strength(0.5F).sound(ModSounds.BRITTLE_ICE.get()).noOcclusion().instrument(NoteBlockInstrument.CHIME).isValidSpawn((state, blockGetter, blockPos, entityType) -> entityType == EntityTypes.POLAR_BEAR).isRedstoneConductor(Blocks::never).pushReaction(PushReaction.DESTROY)));
 
     public static final ObjectRegistries<Block> PACKED_ICE_BRICKS = ObjectRegistries.registerBlock(Constants.vanilla("packed_ice_bricks"),
             properties -> new Block(properties.mapColor(MapColor.ICE).instrument(NoteBlockInstrument.CHIME).requiresCorrectToolForDrops().friction(0.6F).strength(0.5F).sound(ModSounds.PACKED_ICE.get())));
@@ -360,28 +359,6 @@ public class ModBlocks {
     }
 
     public static void init() {
-    }
-
-
-    public static Block getWool(DyeColor color) {
-        return switch (color) {
-            case WHITE -> Blocks.WHITE_WOOL;
-            case LIGHT_GRAY -> Blocks.LIGHT_GRAY_WOOL;
-            case GRAY -> Blocks.GRAY_WOOL;
-            case BLACK -> Blocks.BLACK_WOOL;
-            case BROWN -> Blocks.BROWN_WOOL;
-            case RED -> Blocks.RED_WOOL;
-            case ORANGE -> Blocks.ORANGE_WOOL;
-            case YELLOW -> Blocks.YELLOW_WOOL;
-            case LIME -> Blocks.LIME_WOOL;
-            case GREEN -> Blocks.GREEN_WOOL;
-            case CYAN -> Blocks.CYAN_WOOL;
-            case LIGHT_BLUE -> Blocks.LIGHT_BLUE_WOOL;
-            case BLUE -> Blocks.BLUE_WOOL;
-            case PURPLE -> Blocks.PURPLE_WOOL;
-            case MAGENTA -> Blocks.MAGENTA_WOOL;
-            case PINK -> Blocks.PINK_WOOL;
-        };
     }
 
 }

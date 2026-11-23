@@ -11,7 +11,7 @@ public class ModMaterialConditions {
     public static final ObjectRegistries<MapCodec<? extends SurfaceRules.ConditionSource>> SPATIAL_NOISE_THRESHOLD =
             ObjectRegistries.registerCustom(BuiltInRegistries.MATERIAL_CONDITION,
                     Constants.vanilla("spatial_noise_threshold"),
-                    SpatialNoiseThresholdConditionSource.CODEC::codec);
+                    ()-> SpatialNoiseThresholdConditionSource.MAP_CODEC);
 
     public static void init() {}
 }

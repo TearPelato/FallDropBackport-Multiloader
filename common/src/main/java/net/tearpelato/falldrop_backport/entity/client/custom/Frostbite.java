@@ -8,11 +8,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
@@ -107,7 +103,7 @@ public class Frostbite extends RangedZombie {
     }
 
     protected EntityType<? extends Zombie> convertsToWhenDrowning() {
-        return EntityType.ZOMBIE;
+        return EntityTypes.ZOMBIE;
     }
 
     public boolean doHurtTarget(final ServerLevel level, final Entity target) {

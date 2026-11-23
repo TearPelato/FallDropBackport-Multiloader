@@ -18,9 +18,8 @@ public class ModBiomes {
 
         public static void registerBiomes() {
         Regions.register(new OverworldRegion(Constants.id("overworld"), 20));
-           // SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD,Constants.NAMESPACE,ModSurfaceRules.makeRules());
+         
     }
-
 
     public static void bootstrap(BootstrapContext<Biome> context) {
         var carver = context.lookup(Registries.CONFIGURED_CARVER);

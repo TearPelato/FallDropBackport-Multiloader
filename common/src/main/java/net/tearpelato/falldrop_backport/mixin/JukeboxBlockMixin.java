@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -77,7 +78,7 @@ public abstract class JukeboxBlockMixin extends BaseEntityBlock {
         if (!state.getValue(JukeboxBlock.HAS_RECORD)
                 && state.getValue(JukeboxPlaylist.PLAYLIST_MODE)
                 && !level.isClientSide()) {
-            cir.setReturnValue(createTickerHelper(type, BlockEntityType.JUKEBOX, JukeboxPlaylist::tickWithoutRecord));
+            cir.setReturnValue(createTickerHelper(type, BlockEntityTypes.JUKEBOX, JukeboxPlaylist::tickWithoutRecord));
         }
     }
 }

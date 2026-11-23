@@ -33,6 +33,7 @@ public class ModTags {
         public static final TagKey<Item> POPLAR_LOGS = createTag("poplar_logs");
         public static final TagKey<Item> WOOL_SET = createTag("wool_set");
         public static final TagKey<Item> FROSTBITE_PREFERRED_WEAPONS = createTag("frostbite_preferred_weapons");
+        public static final TagKey<Item> SULFUR_CUBE_ARCHETYPE_COLD = createTag("sulfur_cube_archetype_cold");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM,Constants.vanilla(name));

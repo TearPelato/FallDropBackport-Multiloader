@@ -37,22 +37,22 @@ public class CommonModelProvider extends CoreGenerator {
 
         this.flatItem(ModItems.POPLAR_BOAT.get());
         this.flatItem(ModItems.POPLAR_CHEST_BOAT.get());
-        this.flatItem(ModItems.WHITE_CUSHION.get());
-        this.flatItem(ModItems.LIGHT_GRAY_CUSHION.get());
-        this.flatItem(ModItems.GRAY_CUSHION.get());
-        this.flatItem(ModItems.BLACK_CUSHION.get());
-        this.flatItem(ModItems.BROWN_CUSHION.get());
-        this.flatItem(ModItems.RED_CUSHION.get());
-        this.flatItem(ModItems.ORANGE_CUSHION.get());
-        this.flatItem(ModItems.YELLOW_CUSHION.get());
-        this.flatItem(ModItems.LIME_CUSHION.get());
-        this.flatItem(ModItems.GREEN_CUSHION.get());
-        this.flatItem(ModItems.CYAN_CUSHION.get());
-        this.flatItem(ModItems.LIGHT_BLUE_CUSHION.get());
-        this.flatItem(ModItems.BLUE_CUSHION.get());
-        this.flatItem(ModItems.PURPLE_CUSHION.get());
-        this.flatItem(ModItems.MAGENTA_CUSHION.get());
-        this.flatItem(ModItems.PINK_CUSHION.get());
+        this.flatItem(ModItems.CUSHION.white().get());
+        this.flatItem(ModItems.CUSHION.lightGray().get());
+        this.flatItem(ModItems.CUSHION.gray().get());
+        this.flatItem(ModItems.CUSHION.black().get());
+        this.flatItem(ModItems.CUSHION.brown().get());
+        this.flatItem(ModItems.CUSHION.red().get());
+        this.flatItem(ModItems.CUSHION.orange().get());
+        this.flatItem(ModItems.CUSHION.yellow().get());
+        this.flatItem(ModItems.CUSHION.lime().get());
+        this.flatItem(ModItems.CUSHION.green().get());
+        this.flatItem(ModItems.CUSHION.cyan().get());
+        this.flatItem(ModItems.CUSHION.lightBlue().get());
+        this.flatItem(ModItems.CUSHION.blue().get());
+        this.flatItem(ModItems.CUSHION.purple().get());
+        this.flatItem(ModItems.CUSHION.magenta().get());
+        this.flatItem(ModItems.CUSHION.pink().get());
         this.flatItem(ModItems.FLURRY_MUSIC_DISC.get());
         this.flatItem(ModItems.ICE_BALL.get());
         this.flatItem(ModBlocks.ICE_CRYSTAL.get().asItem());
@@ -61,159 +61,159 @@ public class CommonModelProvider extends CoreGenerator {
 
 
 
-        blockModels.family(Blocks.WHITE_WOOL)
+        blockModels.family(Blocks.WOOL.white())
                 .stairs(ModBlocks.WHITE_WOOL_STAIRS.get())
                 .slab(ModBlocks.WHITE_WOOL_SLAB.get());
 
-        blockModels.family(Blocks.LIGHT_GRAY_WOOL)
+        blockModels.family(Blocks.WOOL.lightGray())
                 .stairs(ModBlocks.LIGHT_GRAY_WOOL_STAIRS.get())
                 .slab(ModBlocks.LIGHT_GRAY_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.GRAY_WOOL)
+        blockModels.family(Blocks.WOOL.green())
                 .stairs(ModBlocks.GRAY_WOOL_STAIRS.get())
                 .slab(ModBlocks.GRAY_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.BLACK_WOOL)
+        blockModels.family(Blocks.WOOL.black())
                 .stairs(ModBlocks.BLACK_WOOL_STAIRS.get())
                 .slab(ModBlocks.BLACK_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.BROWN_WOOL)
+        blockModels.family(Blocks.WOOL.brown())
                 .stairs(ModBlocks.BROWN_WOOL_STAIRS.get())
                 .slab(ModBlocks.BROWN_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.RED_WOOL)
+        blockModels.family(Blocks.WOOL.red())
                 .stairs(ModBlocks.RED_WOOL_STAIRS.get())
                 .slab(ModBlocks.RED_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.ORANGE_WOOL)
+        blockModels.family(Blocks.WOOL.orange())
                 .stairs(ModBlocks.ORANGE_WOOL_STAIRS.get())
                 .slab(ModBlocks.ORANGE_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.YELLOW_WOOL)
+        blockModels.family(Blocks.WOOL.yellow())
                 .stairs(ModBlocks.YELLOW_WOOL_STAIRS.get())
                 .slab(ModBlocks.YELLOW_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.LIME_WOOL)
+        blockModels.family(Blocks.WOOL.lime())
                 .stairs(ModBlocks.LIME_WOOL_STAIRS.get())
                 .slab(ModBlocks.LIME_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.GREEN_WOOL)
+        blockModels.family(Blocks.WOOL.green())
                 .stairs(ModBlocks.GREEN_WOOL_STAIRS.get())
                 .slab(ModBlocks.GREEN_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.CYAN_WOOL)
+        blockModels.family(Blocks.WOOL.cyan())
                 .stairs(ModBlocks.CYAN_WOOL_STAIRS.get())
                 .slab(ModBlocks.CYAN_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.LIGHT_BLUE_WOOL)
+        blockModels.family(Blocks.WOOL.lightBlue())
                 .stairs(ModBlocks.LIGHT_BLUE_WOOL_STAIRS.get())
                 .slab(ModBlocks.LIGHT_BLUE_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.BLUE_WOOL)
+        blockModels.family(Blocks.WOOL.blue())
                 .stairs(ModBlocks.BLUE_WOOL_STAIRS.get())
                 .slab(ModBlocks.BLUE_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.PURPLE_WOOL)
+        blockModels.family(Blocks.WOOL.purple())
                 .stairs(ModBlocks.PURPLE_WOOL_STAIRS.get())
                 .slab(ModBlocks.PURPLE_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.MAGENTA_WOOL)
+        blockModels.family(Blocks.WOOL.magenta())
                 .stairs(ModBlocks.MAGENTA_WOOL_STAIRS.get())
                 .slab(ModBlocks.MAGENTA_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.PINK_WOOL)
+        blockModels.family(Blocks.WOOL.pink())
                 .stairs(ModBlocks.PINK_WOOL_STAIRS.get())
                 .slab(ModBlocks.PINK_WOOL_SLAB.get());
 
-        blockModels.family(Blocks.WHITE_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.white())
                 .stairs(ModBlocks.WHITE_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.WHITE_CONCRETE_SLAB.get());
 
-        blockModels.family(Blocks.LIGHT_GRAY_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.lightGray())
                 .stairs(ModBlocks.LIGHT_GRAY_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.LIGHT_GRAY_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.GRAY_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.gray())
                 .stairs(ModBlocks.GRAY_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.GRAY_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.BLACK_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.black())
                 .stairs(ModBlocks.BLACK_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.BLACK_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.BROWN_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.brown())
                 .stairs(ModBlocks.BROWN_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.BROWN_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.RED_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.red())
                 .stairs(ModBlocks.RED_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.RED_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.ORANGE_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.orange())
                 .stairs(ModBlocks.ORANGE_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.ORANGE_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.YELLOW_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.yellow())
                 .stairs(ModBlocks.YELLOW_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.YELLOW_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.LIME_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.lime())
                 .stairs(ModBlocks.LIME_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.LIME_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.GREEN_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.green())
                 .stairs(ModBlocks.GREEN_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.GREEN_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.CYAN_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.cyan())
                 .stairs(ModBlocks.CYAN_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.CYAN_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.LIGHT_BLUE_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.lightBlue())
                 .stairs(ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.LIGHT_BLUE_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.BLUE_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.blue())
                 .stairs(ModBlocks.BLUE_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.BLUE_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.PURPLE_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.purple())
                 .stairs(ModBlocks.PURPLE_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.PURPLE_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.MAGENTA_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.magenta())
                 .stairs(ModBlocks.MAGENTA_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.MAGENTA_CONCRETE_SLAB.get());
 
 
-        blockModels.family(Blocks.PINK_CONCRETE)
+        blockModels.family(Blocks.CONCRETE.pink())
                 .stairs(ModBlocks.PINK_CONCRETE_STAIRS.get())
                 .slab(ModBlocks.PINK_CONCRETE_SLAB.get());
 
@@ -256,7 +256,6 @@ public class CommonModelProvider extends CoreGenerator {
         blockModels.family(ModBlocks.POLISHED_CALCITE_BRICKS.get()).generateFor(ModBlockFamilies.POLISHED_CALCITE_BRICKS);
         blockModels.family(ModBlocks.SNOW_BRICKS.get()).generateFor(ModBlockFamilies.SNOW_BRICKS);
         blockModels.family(ModBlocks.PACKED_ICE_BRICKS.get()).generateFor(ModBlockFamilies.PACKED_ICE_BRICKS);
-        blockModels.createHangingSign(ModBlocks.POPLAR_PLANKS.get(), ModBlocks.POPLAR_HANGING_SIGN.get(), ModBlocks.POPLAR_WALL_HANGING_SIGN.get());
 
         blockModels.createPlantWithDefaultItem(ModBlocks.RED_SHRUB.get(), ModBlocks.RED_SHRUB_POTTED.get(), BlockModelGenerators.PlantType.TINTED);
         blockModels.createPlantWithDefaultItem(ModBlocks.POPLAR_SAPLING.get(), ModBlocks.POPLAR_SAPLING_POTTED.get(), BlockModelGenerators.PlantType.TINTED);
