@@ -8,13 +8,13 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "type": "minecraft:frostbite"
+              "minecraft:entity_type": "minecraft:frostbite"
             }
           }
         ],
         "killing_blow": {
           "direct_entity": {
-            "type": "minecraft:ice_ball"
+            "minecraft:entity_type": "minecraft:ice_ball"
           },
           "tags": [
             {

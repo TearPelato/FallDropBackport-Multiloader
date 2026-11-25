@@ -218,9 +218,7 @@ public class CommonBlockTagsProvider extends TagsProvider<Block> {
                 .add(Constants.getBlockKey(Blocks.HOPPER))
                 .add(Constants.getBlockKey(Blocks.COMPOSTER));
 
-        tag(ModTags.Blocks.SPELEOTHEMS)
-                .add(Constants.getBlockKey(Blocks.POINTED_DRIPSTONE))
-                .add(Constants.getBlockKey(ModBlocks.ICICLE.get()));
+        tag(BlockTags.SPELEOTHEMS).add(Constants.getBlockKey(ModBlocks.ICICLE.get()));
         tag(ModTags.Blocks.MELTS_ICICLE_ABOVE).add(Constants.getBlockKey(Blocks.MAGMA_BLOCK));
 
         tag(ModTags.Blocks.ICE_CREVASSE_REPLACEABLES)

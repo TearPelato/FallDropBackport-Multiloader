@@ -11,8 +11,9 @@
     "JukeboxBlockMixin",
     "LivingEntityMixin",
     "MapItemSavedDataMixin",
+    "NoiseBasedChunkGeneratorMixin",
     "SurfaceContextMixin",
-    "SurfaceRuleDataMixin"
+    "SurfaceRulesContextAccessor"
   ],
   "client": [
     "ItemModelResolverMixin",

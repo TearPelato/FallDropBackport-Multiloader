@@ -66,9 +66,6 @@ public class FallDropBackportClient implements ClientModInitializer {
 
         MenuScreens.register(ModMenuTypes.JUKEBOX_MENU.get(), JukeboxScreen::new);
 
-        Sheets.createSignSprite(ModWoodType.POPLAR);
-        Sheets.createHangingSignSprite(ModWoodType.POPLAR);
-
         FabricDefaultAttributeRegistry.register(ModEntities.FROSTBITE.get(), Frostbite.createAttributes());
 
 

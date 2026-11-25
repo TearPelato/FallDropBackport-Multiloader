@@ -12,7 +12,6 @@ public class ModTags {
     public static class Blocks{
 
         public static final TagKey<Block> CUSHION_USES_COLLISION_SHAPE = createTag("cushrion_uses_collision_shape");
-        public static final TagKey<Block> SPELEOTHEMS = createTag("speleothems");
         public static final TagKey<Block> MELTS_ICICLE_ABOVE = createTag("melt_icicle_above");
         public static final TagKey<Block> ICE_CREVASSE_REPLACEABLES = createTag("ice_crevases_replaceables");
         public static final TagKey<Block> LARGE_ICICLE_REPLACEABLE = createTag("large_icicle_replaceables");

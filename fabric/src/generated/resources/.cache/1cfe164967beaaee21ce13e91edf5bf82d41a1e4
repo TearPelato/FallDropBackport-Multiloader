@@ -1,4 +1,4 @@
-// 26.1.2	-999999999-01-01T00:00:00	FallDropBackport/Tags for minecraft:item
+// 26.2	-999999999-01-01T00:00:00	FallDropBackport/Tags for minecraft:item
 259ca57fc4c29778dc888ccd126b2bef86b5271b data/minecraft/tags/item/boats.json
 77d3c9b17087761f50a186301c7f642d8659b069 data/minecraft/tags/item/chest_boats.json
 8d92f7061b7f50dee74ad4a33138fed6812019cd data/minecraft/tags/item/fence_gates.json
@@ -6,6 +6,7 @@
 4e73c4427d5a72d129be1d401938a2467d3bea54 data/minecraft/tags/item/planks.json
 22842b6f1bcaebbd2d2a80269d7fe5180877ae6f data/minecraft/tags/item/poplar_logs.json
 c08bc05f9b91b34499e79c2fa3e67a61186cb1b8 data/minecraft/tags/item/signs.json
+f12710e9c28fd237cbfc94b57f80a2fd67940d54 data/minecraft/tags/item/sulfur_cube_archetype_cold.json
 7afa4440e408512b99d62db10b26df113b77514e data/minecraft/tags/item/wooden_buttons.json
 6b032efcd276b288b7aa5a3975b74938608c6242 data/minecraft/tags/item/wooden_doors.json
 f446a5b2ec37a9b24827411263080c50858d5520 data/minecraft/tags/item/wooden_fences.json

@@ -18,18 +18,22 @@ import java.util.function.DoubleSupplier;
 public class SurfaceContextMixin implements ContextNoiseSampler {
     @Shadow
     @Final
-    public RandomState randomState;
-    @Shadow long lastUpdateY;
-    @Shadow int blockX;
-    @Shadow int blockY;
-    @Shadow int blockZ;
+    private RandomState randomState;
+    @Shadow
+    private long lastUpdateY;
+    @Shadow
+    private int blockX;
+    @Shadow
+    private int blockY;
+    @Shadow
+    private int blockZ;
 
     @Unique
-    private final Map<ResourceKey<NormalNoise.NoiseParameters>, DoubleSupplier> noiseSamplers3D = new IdentityHashMap<>();
+    private final Map<ResourceKey<NormalNoise.NoiseParameters>, DoubleSupplier> fd$noiseSamplers3D = new IdentityHashMap<>();
 
     @Override
     public DoubleSupplier getNoiseSampler3D(ResourceKey<NormalNoise.NoiseParameters> noise) {
-        return this.noiseSamplers3D.computeIfAbsent(noise, this::createNoiseSampler3D);
+        return this.fd$noiseSamplers3D.computeIfAbsent(noise, this::createNoiseSampler3D);
     }
 
     @Unique

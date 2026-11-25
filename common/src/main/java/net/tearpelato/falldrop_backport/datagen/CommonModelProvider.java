@@ -13,11 +13,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
 import net.tearpelato.craftcorelib.api.datagen.CoreGenerator;
 import net.tearpelato.falldrop_backport.Constants;
 import net.tearpelato.falldrop_backport.block.custom.ShelfMushroomBlock;
-import net.tearpelato.falldrop_backport.block.custom.core.porperties.ModBlockStateProperties;
-import net.tearpelato.falldrop_backport.block.custom.core.porperties.SpeleothemThickness;
 import net.tearpelato.falldrop_backport.datagen.models.ModModelTemplates;
 import net.tearpelato.falldrop_backport.init.ModBlocks;
 import net.tearpelato.falldrop_backport.init.ModItems;
@@ -281,7 +280,7 @@ public class CommonModelProvider extends CoreGenerator {
 
     private void createIcicle() {
         Block block = ModBlocks.ICICLE.get();
-        PropertyDispatch.C3 generator = PropertyDispatch.initial(BlockStateProperties.VERTICAL_DIRECTION, ModBlockStateProperties.SPELEOTHEM_THICKNESS, BlockStateProperties.ATTACHED);
+        PropertyDispatch.C3 generator = PropertyDispatch.initial(BlockStateProperties.VERTICAL_DIRECTION, BlockStateProperties.SPELEOTHEM_THICKNESS, BlockStateProperties.ATTACHED);
         Material topTexture = TextureMapping.getBlockTexture(block, "_top");
         Material sideTexture = TextureMapping.getBlockTexture(block, "_side");
 

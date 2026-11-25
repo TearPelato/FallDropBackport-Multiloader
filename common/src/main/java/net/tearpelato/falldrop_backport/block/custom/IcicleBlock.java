@@ -1,5 +1,7 @@
 package net.tearpelato.falldrop_backport.block.custom;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -10,20 +12,22 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SpeleothemBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
 import net.minecraft.world.level.material.Fluid;
-import net.tearpelato.falldrop_backport.block.custom.core.SpeleothemBlock;
+import net.minecraft.world.phys.Vec3;
 import net.tearpelato.falldrop_backport.init.ModTags;
 import org.jspecify.annotations.Nullable;
 
@@ -32,102 +36,143 @@ import java.util.List;
 public class IcicleBlock extends SpeleothemBlock {
     private static final int MAX_GROWING_LENGTH = 4;
     private static final int BREAKS_IF_ABOVE_LIGHT_LEVEL = 4;
-    private static final BooleanProperty ATTACHED;
-    private static final List<Direction> ONLY_GROW_STALACTITES;
+    private static final BooleanProperty ATTACHED = BlockStateProperties.ATTACHED;
+    private static final List<Direction> ONLY_GROW_STALACTITES = List.of(Direction.DOWN);
     private static final float DRIP_PROBABILITY_PER_ANIMATE_TICK = 0.02F;
-
-    public IcicleBlock(final BlockState blockToGrowOn, final BlockBehaviour.Properties properties) {
+    public static final MapCodec<IcicleBlock> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(BlockState.CODEC.fieldOf("block_to_grow_on").forGetter((b) -> b.blockToGrowOn), propertiesCodec()).apply(i, IcicleBlock::new));
+    
+    public IcicleBlock(BlockState blockToGrowOn, BlockBehaviour.Properties properties) {
         super(blockToGrowOn, properties);
-        this.registerDefaultState((BlockState)this.defaultBlockState().setValue(ATTACHED, false));
+        this.registerDefaultState(this.defaultBlockState().setValue(ATTACHED, false));
     }
 
-    public void fallOn(final Level level, final BlockState state, final BlockPos pos, final Entity entity, final double fallDistance) {
-        super.fallOnDamage(level, state, pos, entity, fallDistance);
+    @Override
+    public MapCodec<? extends SpeleothemBlock> codec() {
+        return CODEC;
     }
 
-    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(new Property[]{ATTACHED});
+        builder.add(ATTACHED);
     }
 
-    public @Nullable BlockState getStateForPlacement(final BlockPlaceContext context) {
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = super.getStateForPlacement(context);
-        if (state == null) {
-            return null;
-        } else {
-            boolean attached = isStalactiteStartPos(state, context.getLevel(), context.getClickedPos()) || isStalagmiteStartPos(state, context.getLevel(), context.getClickedPos());
-            return (BlockState)state.setValue(ATTACHED, attached);
-        }
+        if (state == null) return null;
+
+        boolean attached = isStalactiteStartPos(state, context.getLevel(), context.getClickedPos())
+                || isStalagmiteStartPos(state, context.getLevel(), context.getClickedPos());
+        return state.setValue(ATTACHED, attached);
     }
 
+    @Override
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
+        entity.causeFallDamage(fallDistance + 2.0, 2.0F, this.getFallDamageSource(entity));
+    }
+
+    @Override
     protected int getStalactiteLandingSound() {
         return 1055;
     }
 
+    @Override
     protected int getMaxGrowthLength() {
-        return 4;
+        return MAX_GROWING_LENGTH;
     }
 
-    protected boolean canGrow(final LevelReader level, final BlockPos pos) {
-        if (!super.canGrow(level, pos)) {
-            return false;
-        } else {
-            return this.wouldMelt(level, pos) ? false : isStalactite(level.getBlockState(pos));
-        }
+    @Override
+    protected boolean canGrow(LevelReader level, BlockPos pos) {
+        if (!super.canGrow(level, pos)) return false;
+        return !this.wouldMelt(level, pos) && isStalactite(level.getBlockState(pos));
     }
 
-    protected boolean shouldMergeTips() {
-        return false;
+    private static boolean isStalagmite(BlockState state) {
+        return state.is(BlockTags.SPELEOTHEMS) && state.getValue(TIP_DIRECTION) == Direction.UP;
     }
 
-    protected List<Direction> getNaturalGrowthDirections() {
-        return ONLY_GROW_STALACTITES;
+    private static boolean isTip(BlockState state, boolean includeMergedTip) {
+        if (!state.is(BlockTags.SPELEOTHEMS)) return false;
+        SpeleothemThickness thickness = state.getValue(THICKNESS);
+        return thickness == SpeleothemThickness.TIP
+                || (includeMergedTip && thickness == SpeleothemThickness.TIP_MERGE);
     }
 
-    public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
-        if (isFreeHangingStalactite(state)) {
-            float randomValue = random.nextFloat();
-            if (!(randomValue > 0.02F)) {
-                this.spawnDripParticle(level, pos, state, pos.above(), (Fluid)null);
+    private static boolean isStalagmiteStartPos(BlockState state, LevelReader level, BlockPos pos) {
+        return isStalagmite(state) && !level.getBlockState(pos.below()).is(state.getBlock());
+    }
+
+    private static void spawnFallingStalactite(BlockState state, ServerLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos fallPos = pos.mutable();
+
+        for (BlockState fallState = state; isStalactite(fallState); fallState = level.getBlockState(fallPos)) {
+            FallingBlockEntity entity = FallingBlockEntity.fall(level, fallPos, fallState);
+            if (isTip(fallState, true)) {
+                int size = Math.max(1 + pos.getY() - fallPos.getY(), 6);
+                float damage = 1.0F * size;
+                entity.setHurtsEntities(damage, 40);
+                break;
             }
+            fallPos.move(Direction.DOWN);
         }
     }
 
-    protected @Nullable ParticleOptions getDripParticle(final Level level, final @Nullable Fluid fluidAbove, final BlockPos posAbove) {
+    private void spawnDripParticle(Level level, BlockPos pos, BlockState state, BlockPos posAbove, @Nullable Fluid fluid) {
+        Vec3 offset = state.getOffset(pos);
+        double x = pos.getX() + 0.5 + offset.x;
+        double y = (pos.getY() + 1) - 0.6875 - 0.0625;
+        double z = pos.getZ() + 0.5 + offset.z;
+
+        ParticleOptions particle = this.getDripParticle(level, fluid, posAbove);
+        if (particle != null) {
+            level.addParticle(particle, x, y, z, 0.0, 0.0, 0.0);
+        }
+    }
+
+    @Nullable
+    protected ParticleOptions getDripParticle(Level level, @Nullable Fluid fluidAbove, BlockPos posAbove) {
         return new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.SNOW.defaultBlockState());
     }
 
-    protected void randomTick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (isFreeHangingStalactite(state)) {
+            if (random.nextFloat() <= DRIP_PROBABILITY_PER_ANIMATE_TICK) {
+                this.spawnDripParticle(level, pos, state, pos.above(), null);
+            }
+        }
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!this.isStartPos(state, level, pos) && this.wouldMelt(level, pos)) {
             if (!isStalagmite(state) && (!isTip(state, true) || level.getBlockState(pos.below()).isAir())) {
-                spawnFallingStalactite(state, level, pos);
+                spawnFallingStalactite(state, level, pos);   // ora è il nostro metodo
             } else {
                 level.destroyBlock(pos, true);
             }
-
         } else {
             super.randomTick(state, level, pos, random);
         }
     }
 
-    private boolean isStartPos(final BlockState state, final LevelReader level, final BlockPos pos) {
+    private boolean isStartPos(BlockState state, LevelReader level, BlockPos pos) {
         return isStalactiteStartPos(state, level, pos) || isStalagmiteStartPos(state, level, pos);
     }
 
-    private boolean wouldMelt(final LevelReader level, final BlockPos pos) {
-        return (Boolean)level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) || this.isTooBright(level, pos) || this.isAboveMeltingBlock(level, pos);
+    private boolean wouldMelt(LevelReader level, BlockPos pos) {
+        return level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos)
+                || this.isTooBright(level, pos)
+                || this.isAboveMeltingBlock(level, pos);
     }
 
-    private boolean isAboveMeltingBlock(final LevelReader level, final BlockPos pos) {
-        return level.getBlockState(pos.below()).is(ModTags.Blocks.MELTS_ICICLE_ABOVE) || level.getBlockState(pos.below(2)).is(ModTags.Blocks.MELTS_ICICLE_ABOVE);
+    private boolean isAboveMeltingBlock(LevelReader level, BlockPos pos) {
+        return level.getBlockState(pos.below()).is(ModTags.Blocks.MELTS_ICICLE_ABOVE)
+                || level.getBlockState(pos.below(2)).is(ModTags.Blocks.MELTS_ICICLE_ABOVE);
     }
 
-    private boolean isTooBright(final LevelReader level, final BlockPos pos) {
-        return level.getBrightness(LightLayer.BLOCK, pos) > 4;
-    }
-
-    static {
-        ATTACHED = BlockStateProperties.ATTACHED;
-        ONLY_GROW_STALACTITES = List.of(Direction.DOWN);
+    private boolean isTooBright(LevelReader level, BlockPos pos) {
+        return level.getBrightness(LightLayer.BLOCK, pos) > BREAKS_IF_ABOVE_LIGHT_LEVEL;
     }
 }

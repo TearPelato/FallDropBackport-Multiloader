@@ -13,8 +13,8 @@ dependencies {
     implementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-fabric-*.jar")
     implementation "com.github.glitchfiend:TerraBlender-fabric:${minecraft_version}-${terrablender_version}"
 
-    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.5"
-    implementation "curse.maven:modmenu-308702:8966566"
+    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.2.1"
+    implementation "curse.maven:modmenu-308702:8966634"
 }
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

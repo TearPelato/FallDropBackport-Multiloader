@@ -6,6 +6,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Blocks;
 import net.tearpelato.falldrop_backport.Constants;
 import net.tearpelato.falldrop_backport.init.ModBlocks;
 import net.tearpelato.falldrop_backport.init.ModItems;
@@ -76,5 +77,7 @@ public class CommonItemTagsProvider extends TagsProvider<Item> {
                 .add(Constants.getItemKey(ModBlocks.PURPLE_WOOL_SLAB.get().asItem()))
                 .add(Constants.getItemKey(ModBlocks.MAGENTA_WOOL_SLAB.get().asItem()))
                 .add(Constants.getItemKey(ModBlocks.PINK_WOOL_SLAB.get().asItem()));
+        tag(ModTags.Items.SULFUR_CUBE_ARCHETYPE_COLD).add(Constants.getItemKey(Blocks.BLUE_ICE.asItem()));
+
     }
 }
