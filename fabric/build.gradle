@@ -8,9 +8,9 @@ dependencies {
 
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-    //implementation("net.tearpelato:craftcorelib-fabric-26.1.2:${craftcorelib_version}")
+    implementation("net.tearpelato:craftcorelib-fabric-26.1.2:${craftcorelib_version}")
     //Dev Experimental version impl of CraftCoreLIB
-    implementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-fabric-*.jar")
+    //implementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-fabric-*.jar")
     implementation "com.github.glitchfiend:TerraBlender-fabric:${minecraft_version}-${terrablender_version}"
 
     implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.5"
