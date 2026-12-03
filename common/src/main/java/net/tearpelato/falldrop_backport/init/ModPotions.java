@@ -12,7 +12,7 @@ public class ModPotions {
             ()-> new Potion("freezing", new MobEffectInstance(ModMobEffects.FREEZING.holder(), 900)));
 
     public static final ObjectRegistries<Potion> LONG_FREEZING = ObjectRegistries.registerPotion(Constants.vanilla("long_freezing"),
-            ()-> new Potion("long_freezing", new MobEffectInstance(ModMobEffects.FREEZING.holder(), 1800)));
+            ()-> new Potion("freezing", new MobEffectInstance(ModMobEffects.FREEZING.holder(), 1800)));
 
 
 

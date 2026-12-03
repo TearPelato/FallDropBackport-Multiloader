@@ -37,7 +37,7 @@ public class FallDropBackportDatagen {
         generator.addProvider(true, new CommonVillagerTradesTagsProvider(packOutput, lookupProvider));
         generator.addProvider(true, new CommonAdvancementProvider(packOutput,lookupProvider));
         generator.addProvider(true, new ModGlobalLootModifiersProvider(packOutput,lookupProvider));
-
+        generator.addProvider(true, new CommonEntityTagsProvider(packOutput,lookupProvider));
 
     }
 }

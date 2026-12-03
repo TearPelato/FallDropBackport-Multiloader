@@ -8,8 +8,8 @@ import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.falldrop_backport.Constants;
-import net.tearpelato.falldrop_backport.entity.client.custom.Cushion;
-import net.tearpelato.falldrop_backport.entity.client.custom.Frostbite;
+import net.tearpelato.falldrop_backport.entity.client.entities.misc.Cushion;
+import net.tearpelato.falldrop_backport.entity.client.entities.zombie.Frostbite;
 import net.tearpelato.falldrop_backport.item.projectile.IceBall;
 
 import java.util.function.Supplier;

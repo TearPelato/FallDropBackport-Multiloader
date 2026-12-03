@@ -19,8 +19,6 @@ import net.tearpelato.falldrop_backport.init.ModSounds;
 import net.tearpelato.falldrop_backport.item.projectile.IceBall;
 
 public class IceBallItem extends Item implements ProjectileItem {
-    public static final float PROJECTILE_SHOOT_POWER = 1.5F;
-
     public IceBallItem(final Item.Properties properties) {
         super(properties);
     }

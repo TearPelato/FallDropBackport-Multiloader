@@ -23,8 +23,9 @@ public class FallDropBackportDatagen implements DataGeneratorEntrypoint {
         pack.addProvider(FabricLootProvider::new);
         pack.addProvider(FabricEntityLootProvider::new);
         pack.addProvider(CommonBlockTagsProvider::new);
-        pack.addProvider(CommonRecipeProvider.Runner::new);
         pack.addProvider(CommonItemTagsProvider::new);
+        pack.addProvider(CommonEntityTagsProvider::new);
+        pack.addProvider(CommonRecipeProvider.Runner::new);
         pack.addProvider(FabricRegistryDataProvider::new);
         pack.addProvider(FabricSoundProvider::new);
         pack.addProvider(CommonVillagerTradesTagsProvider::new);

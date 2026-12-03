@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.client;
+package net.tearpelato.falldrop_backport.entity.client.model;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.monster.zombie.BabyZombieModel;

@@ -378,60 +378,73 @@
   },
   "entity.frostbite.ambient": {
     "sounds": [
-      "entity/frostbite/ambient1",
-      "entity/frostbite/ambient2",
-      "entity/frostbite/ambient3"
+      "mob/frostbite/ambient1",
+      "mob/frostbite/ambient2",
+      "mob/frostbite/ambient3"
     ],
     "subtitle": "sounds.minecraft.frostbite.ambient"
   },
   "entity.frostbite.converted_to_zombie": {
     "sounds": [
-      "entity/frostbite/converted_to_zombie"
+      "mob/frostbite/convert1",
+      "mob/frostbite/convert2"
     ],
     "subtitle": "sounds.minecraft.frostbite.converted_to_zombie"
   },
   "entity.frostbite.death": {
     "sounds": [
-      "entity/frostbite/death"
+      "mob/frostbite/death"
     ],
     "subtitle": "sounds.minecraft.frostbite.death"
   },
   "entity.frostbite.hurt": {
     "sounds": [
-      "entity/frostbite/hurt1",
-      "entity/frostbite/hurt2",
-      "entity/frostbite/hurt3"
+      "mob/frostbite/hurt1",
+      "mob/frostbite/hurt2",
+      "mob/frostbite/hurt3"
     ],
     "subtitle": "sounds.minecraft.frostbite.hurt"
   },
   "entity.frostbite.step": {
     "sounds": [
-      "entity/frostbite/step1",
-      "entity/frostbite/step2",
-      "entity/frostbite/step3",
-      "entity/frostbite/step4"
+      "mob/frostbite/step1",
+      "mob/frostbite/step2",
+      "mob/frostbite/step3",
+      "mob/frostbite/step4"
     ],
     "subtitle": "sounds.minecraft.frostbite.step"
   },
   "entity.ice_ball.break": {
     "sounds": [
-      "entity/ice_ball/break1",
-      "entity/ice_ball/break2",
-      "entity/ice_ball/break3"
+      {
+        "name": "entity/ice_ball/hit1",
+        "pitch": 2.0
+      },
+      {
+        "name": "entity/ice_ball/hit2",
+        "pitch": 2.0
+      },
+      {
+        "name": "entity/ice_ball/hit3",
+        "pitch": 2.0
+      },
+      {
+        "name": "entity/ice_ball/hit4",
+        "pitch": 2.0
+      }
     ],
     "subtitle": "sounds.minecraft.ice_ball.break"
   },
   "entity.ice_ball.throw": {
     "sounds": [
-      "entity/ice_ball/throw1",
-      "entity/ice_ball/throw2",
-      "entity/ice_ball/throw3"
+      "entity/ice_ball/bow"
     ],
     "subtitle": "sounds.minecraft.ice_ball.throw"
   },
   "entity.zombie.converted_to_frostbite": {
     "sounds": [
-      "entity/zombie/converted_to_frostbite"
+      "mob/zombie/convert1",
+      "mob/zombie/convert2"
     ],
     "subtitle": "sounds.minecraft.zombie.converted_to_frostbite"
   },

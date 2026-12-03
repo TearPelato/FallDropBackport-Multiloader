@@ -157,39 +157,40 @@ public class NeoForgeSoundProvider extends SoundDefinitionsProvider {
                         sound(Constants.vanilla("block/ice/ambient3"))));
 
         add(ModSounds.FROSTBITE_AMBIENT.get(), definition().subtitle("sounds.minecraft.frostbite.ambient")
-                .with(sound(Constants.vanilla("entity/frostbite/ambient1")),
-                        sound(Constants.vanilla("entity/frostbite/ambient2")),
-                        sound(Constants.vanilla("entity/frostbite/ambient3"))));
+                .with(sound(Constants.vanilla("mob/frostbite/ambient1")),
+                        sound(Constants.vanilla("mob/frostbite/ambient2")),
+                        sound(Constants.vanilla("mob/frostbite/ambient3"))));
 
         add(ModSounds.FROSTBITE_DEATH.get(), definition().subtitle("sounds.minecraft.frostbite.death")
-                .with(sound(Constants.vanilla("entity/frostbite/death"))));
+                .with(sound(Constants.vanilla("mob/frostbite/death"))));
 
         add(ModSounds.FROSTBITE_HURT.get(), definition().subtitle("sounds.minecraft.frostbite.hurt")
-                .with(sound(Constants.vanilla("entity/frostbite/hurt1")),
-                        sound(Constants.vanilla("entity/frostbite/hurt2")),
-                        sound(Constants.vanilla("entity/frostbite/hurt3"))));
+                .with(sound(Constants.vanilla("mob/frostbite/hurt1")),
+                        sound(Constants.vanilla("mob/frostbite/hurt2")),
+                        sound(Constants.vanilla("mob/frostbite/hurt3"))));
 
         add(ModSounds.FROSTBITE_STEP.get(), definition().subtitle("sounds.minecraft.frostbite.step")
-                .with(sound(Constants.vanilla("entity/frostbite/step1")),
-                        sound(Constants.vanilla("entity/frostbite/step2")),
-                        sound(Constants.vanilla("entity/frostbite/step3")),
-                        sound(Constants.vanilla("entity/frostbite/step4"))));
+                .with(sound(Constants.vanilla("mob/frostbite/step1")),
+                        sound(Constants.vanilla("mob/frostbite/step2")),
+                        sound(Constants.vanilla("mob/frostbite/step3")),
+                        sound(Constants.vanilla("mob/frostbite/step4"))));
 
         add(ModSounds.ICE_BALL_BREAK.get(), definition().subtitle("sounds.minecraft.ice_ball.break")
-                .with(sound(Constants.vanilla("entity/ice_ball/break1")),
-                        sound(Constants.vanilla("entity/ice_ball/break2")),
-                        sound(Constants.vanilla("entity/ice_ball/break3"))));
+                .with(sound(Constants.vanilla("entity/ice_ball/hit1")).pitch(2.0F),
+                        sound(Constants.vanilla("entity/ice_ball/hit2")).pitch(2.0F),
+                        sound(Constants.vanilla("entity/ice_ball/hit3")).pitch(2.0F),
+                        sound(Constants.vanilla("entity/ice_ball/hit4")).pitch(2.0F)));
 
         add(ModSounds.ICE_BALL_THROW.get(), definition().subtitle("sounds.minecraft.ice_ball.throw")
-                .with(sound(Constants.vanilla("entity/ice_ball/throw1")),
-                        sound(Constants.vanilla("entity/ice_ball/throw2")),
-                        sound(Constants.vanilla("entity/ice_ball/throw3"))));
+                .with(sound(Constants.vanilla("entity/ice_ball/bow"))));
 
         add(ModSounds.ZOMBIE_CONVERTED_TO_FROSTBITE.get(), definition().subtitle("sounds.minecraft.zombie.converted_to_frostbite")
-                .with(sound(Constants.vanilla("entity/zombie/converted_to_frostbite"))));
+                .with(sound(Constants.vanilla("mob/zombie/convert1")))
+                .with(sound(Constants.vanilla("mob/zombie/convert2"))));
 
         add(ModSounds.FROSTBITE_CONVERTED_TO_ZOMBIE.get(), definition().subtitle("sounds.minecraft.frostbite.converted_to_zombie")
-                .with(sound(Constants.vanilla("entity/frostbite/converted_to_zombie"))));
+                .with(sound(Constants.vanilla("mob/frostbite/convert1")))
+                .with(sound(Constants.vanilla("mob/frostbite/convert2"))));
 
         add(ModSounds.APPLY_EFFECT_FREEZING.get(), definition().subtitle("sounds.minecraft.mob_effect.freezing")
                 .with(sound(Constants.vanilla("event/mob_effect/freezing"))));

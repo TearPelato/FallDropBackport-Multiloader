@@ -20,7 +20,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.tearpelato.falldrop_backport.entity.client.custom.Cushion;
+import net.tearpelato.falldrop_backport.entity.client.entities.misc.Cushion;
 import net.tearpelato.falldrop_backport.init.ModEntities;
 import net.tearpelato.falldrop_backport.init.ModSounds;
 import net.tearpelato.falldrop_backport.init.ModTags;
