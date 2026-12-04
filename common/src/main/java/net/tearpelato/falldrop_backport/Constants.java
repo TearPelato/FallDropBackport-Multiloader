@@ -2,9 +2,9 @@ package net.tearpelato.falldrop_backport;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
@@ -30,5 +30,9 @@ public class Constants {
 
     public static ResourceKey<Block> getBlockKey(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
+    }
+
+    public static ResourceKey<EntityType<?>> getEntityKey(EntityType<?> entityType) {
+        return BuiltInRegistries.ENTITY_TYPE.getResourceKey(entityType).get();
     }
 }
