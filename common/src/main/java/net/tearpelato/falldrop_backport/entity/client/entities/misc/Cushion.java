@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.client.custom;
+package net.tearpelato.falldrop_backport.entity.client.entities.misc;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;

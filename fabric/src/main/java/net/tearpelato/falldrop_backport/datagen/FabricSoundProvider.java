@@ -180,46 +180,47 @@ public class FabricSoundProvider extends FabricSoundsProvider {
 
         exporter.add(ModSounds.FROSTBITE_AMBIENT.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.frostbite.ambient")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/ambient1")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/ambient2")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/ambient3"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/ambient1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/ambient2")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/ambient3"))));
 
         exporter.add(ModSounds.FROSTBITE_DEATH.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.frostbite.death")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/death"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/death"))));
 
         exporter.add(ModSounds.FROSTBITE_HURT.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.frostbite.hurt")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/hurt1")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/hurt2")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/hurt3"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/hurt1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/hurt2")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/hurt3"))));
 
         exporter.add(ModSounds.FROSTBITE_STEP.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.frostbite.step")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/step1")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/step2")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/step3")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/step4"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/step1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/step2")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/step3")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/frostbite/step4"))));
 
         exporter.add(ModSounds.ICE_BALL_BREAK.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.ice_ball.break")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/break1")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/break2")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/break3"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/ice_ball/hit1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/ice_ball/hit2")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/ice_ball/hit3")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/ice_ball/hit4"))));
 
         exporter.add(ModSounds.ICE_BALL_THROW.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.ice_ball.throw")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/throw1")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/throw2")))
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/throw3"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/ice_ball/bow"))));
 
         exporter.add(ModSounds.ZOMBIE_CONVERTED_TO_FROSTBITE.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.zombie.converted_to_frostbite")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/zombie/converted_to_frostbite"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/zombie/convert1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mob/zombie/convert2"))));
 
         exporter.add(ModSounds.FROSTBITE_CONVERTED_TO_ZOMBIE.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.frostbite.converted_to_zombie")
-                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("entity/frostbite/converted_to_zombie"))));
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mod/frostbite/convert1")))
+                .sound(SoundTypeBuilder.RegistrationBuilder.ofFile(Constants.vanilla("mod/frostbite/convert2"))));
 
         exporter.add(ModSounds.APPLY_EFFECT_FREEZING.get(), SoundTypeBuilder.of()
                 .subtitle("sounds.minecraft.mob_effect.freezing")

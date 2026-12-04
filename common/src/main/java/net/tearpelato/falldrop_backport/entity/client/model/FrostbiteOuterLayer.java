@@ -1,14 +1,14 @@
-package net.tearpelato.falldrop_backport.entity.client;
+package net.tearpelato.falldrop_backport.entity.client.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.monster.zombie.ZombieModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
+import net.tearpelato.falldrop_backport.entity.client.ModModelLayerLocations;
 
 public class FrostbiteOuterLayer extends RenderLayer<ZombieRenderState, ZombieModel<ZombieRenderState>> {
     private static final Identifier FROSTBITE_OUTER_LAYER_LOCATION = Identifier.withDefaultNamespace("textures/entity/zombie/frostbite_outer_layer.png");

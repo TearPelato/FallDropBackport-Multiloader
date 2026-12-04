@@ -26,6 +26,6 @@ public class ModModelLayerLocations {
 
 
     private static ArmorModelSet<ModelLayerLocation> registerArmorSet(final String modelId) {
-        return new ArmorModelSet(new ModelLayerLocation(Constants.vanilla(modelId), "helmet"), new ModelLayerLocation(Constants.vanilla(modelId), "chestplate"), new ModelLayerLocation(Constants.vanilla(modelId), "leggings"), new ModelLayerLocation(Constants.vanilla(modelId), "boots"));
+        return new ArmorModelSet<>(new ModelLayerLocation(Constants.vanilla(modelId), "helmet"), new ModelLayerLocation(Constants.vanilla(modelId), "chestplate"), new ModelLayerLocation(Constants.vanilla(modelId), "leggings"), new ModelLayerLocation(Constants.vanilla(modelId), "boots"));
     }
 }

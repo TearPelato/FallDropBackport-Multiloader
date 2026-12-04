@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.client.custom;
+package net.tearpelato.falldrop_backport.entity.client.entities.zombie;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -8,7 +8,10 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
@@ -35,9 +38,6 @@ import net.tearpelato.falldrop_backport.init.ModTags;
 import net.tearpelato.falldrop_backport.item.projectile.IceBall;
 
 public class Frostbite extends RangedZombie {
-    private static final int MELEE_ATTACK_TICKS = 30;
-    private static final int FREEZING_TICKS_ON_MELEE = 60;
-
     public Frostbite(final EntityType<? extends Frostbite> type, final Level level) {
         super(type, level);
         this.setPathfindingMalus(PathType.POWDER_SNOW, 0.0F);
@@ -45,18 +45,18 @@ public class Frostbite extends RangedZombie {
     }
 
     protected void addBehaviourGoals() {
-        this.goalSelector.addGoal(1, new RangedZombie.RangedZombieRangedAttackGoal(this, (double)1.0F, this.getRangedAttackIntervalMin(), this.getRangedAttackIntervalMax(), 16.0F, false, false));
-        this.goalSelector.addGoal(2, new RangedZombie.RangedZombieMeleeAttackGoal(this, (double)1.0F, false, 30, false));
-        this.goalSelector.addGoal(3, new RandomStrollGoal(this, (double)1.0F));
-        this.targetSelector.addGoal(1, (new HurtByTargetGoal(this, new Class[0])).setAlertOthers(new Class[]{ZombifiedPiglin.class}));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Player.class, true, false));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, AbstractVillager.class, false));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true));
-        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Turtle.class, 10, true, false, Turtle.BABY_ON_LAND_SELECTOR));
+        this.goalSelector.addGoal(1, new RangedZombie.RangedZombieRangedAttackGoal(this, 1.0F, this.getRangedAttackIntervalMin(), this.getRangedAttackIntervalMax(), 16.0F, false, false));
+        this.goalSelector.addGoal(2, new RangedZombie.RangedZombieMeleeAttackGoal(this,1.0F, false, 30, false));
+        this.goalSelector.addGoal(3, new RandomStrollGoal(this,1.0F));
+        this.targetSelector.addGoal(1, (new HurtByTargetGoal(this)).setAlertOthers(ZombifiedPiglin.class));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true, false));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Turtle.class, 10, true, false, Turtle.BABY_ON_LAND_SELECTOR));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Zombie.createAttributes().add(Attributes.MAX_HEALTH, (double)24.0F).add(Attributes.MOVEMENT_SPEED, (double)0.21F);
+        return Zombie.createAttributes().add(Attributes.MAX_HEALTH,24.0F).add(Attributes.MOVEMENT_SPEED,0.21F);
     }
 
     protected SoundEvent getAmbientSound() {
@@ -76,7 +76,7 @@ public class Frostbite extends RangedZombie {
     }
 
     protected void populateDefaultEquipmentSlots(final RandomSource random, final DifficultyInstance difficulty) {
-        if ((double)random.nextFloat() > (double)0.75F) {
+        if (random.nextFloat() > 0.75F) {
             this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.ICE_BALL.get()));
         }
 
@@ -98,16 +98,8 @@ public class Frostbite extends RangedZombie {
         return ModTags.Items.FROSTBITE_PREFERRED_WEAPONS;
     }
 
-    protected int getConversionSound() {
-        return 1057;
-    }
-
-    protected EntityType<? extends Zombie> convertsToWhenDrowning() {
-        return EntityTypes.ZOMBIE;
-    }
-
     public boolean doHurtTarget(final ServerLevel level, final Entity target) {
-        boolean result = super.doHurtTarget(level, target);
+        boolean result = super.doHurtTarget(level,target);
         if (result && target instanceof LivingEntity livingEntity) {
             livingEntity.addEffect(new MobEffectInstance(ModMobEffects.FREEZING.holder(), 60), this);
         }
@@ -116,43 +108,19 @@ public class Frostbite extends RangedZombie {
     }
 
     private int getRangedAttackIntervalMin() {
-        float var10001;
-        switch (this.level().getDifficulty()) {
-            case PEACEFUL:
-            case NORMAL:
-                var10001 = 1.0F;
-                break;
-            case EASY:
-                var10001 = 3.0F;
-                break;
-            case HARD:
-                var10001 = 0.75F;
-                break;
-            default:
-                throw new MatchException((String)null, (Throwable)null);
-        }
-
-        return (int)(20.0F * var10001);
+        return (int) (20.0F * switch (this.level().getDifficulty()) {
+            case PEACEFUL, NORMAL -> 1.0F;
+            case EASY -> 3.0F;
+            case HARD -> 0.75F;
+        });
     }
 
     private int getRangedAttackIntervalMax() {
-        float var10001;
-        switch (this.level().getDifficulty()) {
-            case PEACEFUL:
-            case NORMAL:
-                var10001 = 2.0F;
-                break;
-            case EASY:
-                var10001 = 3.0F;
-                break;
-            case HARD:
-                var10001 = 1.5F;
-                break;
-            default:
-                throw new MatchException((String)null, (Throwable)null);
-        }
-
-        return (int)(20.0F * var10001);
+        return (int) (20.0F * switch (this.level().getDifficulty()) {
+            case PEACEFUL, NORMAL -> 2.0F;
+            case EASY -> 3.0F;
+            case HARD -> 1.5F;
+        });
     }
 
     public void makeStuckInBlock(final BlockState state, final Vec3 speedMultiplier) {
@@ -167,7 +135,7 @@ public class Frostbite extends RangedZombie {
         this.swing(InteractionHand.MAIN_HAND);
     }
 
-    protected boolean convertsWhenFreezing() {
-        return false;
+    protected void doUnderWaterConversion(ServerLevel level) {
+        this.convertToZombieType(level,EntityType.ZOMBIE);
     }
 }
