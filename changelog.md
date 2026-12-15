@@ -1,12 +1,10 @@
 # Additions & Changes
-- Added some missing sounds
-- Made sounds match vanilla ones
 - Updated dev env and requirements
 
 # Fixes
-- Fixed IceBall missing sounds when throwing and hitting something
-- Fixed IceBall not inflicting freezing effect
-- Fixed Frostbite not burning on sunlight
-- Fixed Frostbite uneffected by smite
-- Fixed Frostbite missing sounds
-- Fixed Frostbite baby model rendering
+- Fixed Calcite block set missing correct tags
+- Fixed Flurry music disc not spawning on igloos
+- Fixed WoodType not being registrating correctly
+- Fixed Poplar Shelf, Poplar Sign and Poplar Hanging Sign crash on placement on NeoForge and Fabric
+- Fixed wrong names for the entities
+- Fixed most of the reported bugs

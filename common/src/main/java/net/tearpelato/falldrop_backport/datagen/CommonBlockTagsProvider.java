@@ -66,7 +66,21 @@ public class CommonBlockTagsProvider extends IntrinsicHolderTagsProvider<Block> 
                 .add(ModBlocks.BLUE_CONCRETE_SLAB.get())
                 .add(ModBlocks.PURPLE_CONCRETE_SLAB.get())
                 .add(ModBlocks.MAGENTA_CONCRETE_SLAB.get())
-                .add(ModBlocks.PINK_CONCRETE_SLAB.get());
+                .add(ModBlocks.PINK_CONCRETE_SLAB.get())
+
+                .add(ModBlocks.CALCITE_PILLAR.get())
+                .add(ModBlocks.CALCITE_SLAB.get())
+                .add(ModBlocks.CALCITE_STAIRS.get())
+                .add(ModBlocks.CALCITE_WALL.get())
+                .add(ModBlocks.POLISHED_CALCITE.get())
+                .add(ModBlocks.POLISHED_CALCITE_SLAB.get())
+                .add(ModBlocks.POLISHED_CALCITE_STAIRS.get())
+                .add(ModBlocks.POLISHED_CALCITE_WALL.get())
+                .add(ModBlocks.POLISHED_CALCITE_BRICKS.get())
+                .add(ModBlocks.POLISHED_CALCITE_BRICK_SLAB.get())
+                .add(ModBlocks.POLISHED_CALCITE_BRICK_STAIRS.get())
+                .add(ModBlocks.POLISHED_CALCITE_BRICK_WALL.get())
+                .add(ModBlocks.CHISELED_SOULSHALE.get());
 
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.STRAW_BED.get());
 

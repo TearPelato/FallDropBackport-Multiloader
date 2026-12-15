@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:add_itemstack",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/igloo_chest"
+    },
+    {
+      "chance": 0.3,
+      "condition": "minecraft:random_chance"
+    }
+  ],
+  "item": "minecraft:music_disc_flurry",
+  "priority": 0
+}

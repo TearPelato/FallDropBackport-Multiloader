@@ -15,7 +15,7 @@ e8e8ba97bbb8b6c596ade5a7f8c40941cd62640d data/minecraft/tags/block/logs_that_bur
 f0f92c5f0b5c5412980a4ca8436b4cb180919deb data/minecraft/tags/block/melt_icicle_above.json
 8b32754302afc062f813e50ffbbb7e561da99ec8 data/minecraft/tags/block/mineable/axe.json
 5beb3d1a34d86d6ba7b15eb0c9115ff2a0238d8f data/minecraft/tags/block/mineable/hoe.json
-9247aaff9a00f9efb7c30090a767dd76bb563bea data/minecraft/tags/block/mineable/pickaxe.json
+51ba5ce5e3224084195da421edf858830a8027fd data/minecraft/tags/block/mineable/pickaxe.json
 4e73c4427d5a72d129be1d401938a2467d3bea54 data/minecraft/tags/block/planks.json
 abe12e1c414442635659291d652b03dfe66497f7 data/minecraft/tags/block/saplings.json
 c08bc05f9b91b34499e79c2fa3e67a61186cb1b8 data/minecraft/tags/block/signs.json
