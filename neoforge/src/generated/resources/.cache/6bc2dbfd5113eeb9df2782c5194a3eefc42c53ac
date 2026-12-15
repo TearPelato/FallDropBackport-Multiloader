@@ -1,2 +1,3 @@
-// 26.2	2026-11-24T15:35:20.7407113	Global Loot Modifiers : minecraft
+// 26.1.2	2026-12-14T19:31:59.4468839	Global Loot Modifiers : minecraft
 f7af5a241b9da209ce205d0b3d7af5f71cd70ebf data/minecraft/loot_modifiers/chiseled_soulslate_in_ancient_city.json
+942ee2c15686bb389488d5796627e7edb5f46a6a data/minecraft/loot_modifiers/flurry_disc_in_igloo.json

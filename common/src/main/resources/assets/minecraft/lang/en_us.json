@@ -178,9 +178,9 @@
   "filled_map.trial_chambers": "Buried Trial Chambers Map",
 
 
-  "entity.falldrop_backport.poplar_chest_boat": "Poplar Boat with Chest",
-  "entity.falldrop_backport.poplar_boat": "Poplar Boat",
-  "entity.falldrop_backport.cushion": "Cushion",
+  "entity.minecraft.poplar_chest_boat": "Poplar Boat with Chest",
+  "entity.minecraft.poplar_boat": "Poplar Boat",
+  "entity.minecraft.cushion": "Cushion",
   "entity.minecraft.frostbite": "Frostbite",
   "entity.minecraft.ice_ball": "Ice Ball",
   "mount.sit": "Press %1$s to get up",
