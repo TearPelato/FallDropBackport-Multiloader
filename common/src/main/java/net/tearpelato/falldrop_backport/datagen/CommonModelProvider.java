@@ -69,7 +69,7 @@ public class CommonModelProvider extends CoreGenerator {
                 .slab(ModBlocks.LIGHT_GRAY_WOOL_SLAB.get());
 
 
-        blockModels.family(Blocks.WOOL.green())
+        blockModels.family(Blocks.WOOL.gray())
                 .stairs(ModBlocks.GRAY_WOOL_STAIRS.get())
                 .slab(ModBlocks.GRAY_WOOL_SLAB.get());
 

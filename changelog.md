@@ -8,3 +8,5 @@
 - Fixed Poplar Shelf, Poplar Sign and Poplar Hanging Sign crash on placement on NeoForge and Fabric
 - Fixed wrong names for the entities
 - Fixed most of the reported bugs
+### **Only 26.2**
+- Fixed gray wool getting the wrong wool for stairs and slab textures
