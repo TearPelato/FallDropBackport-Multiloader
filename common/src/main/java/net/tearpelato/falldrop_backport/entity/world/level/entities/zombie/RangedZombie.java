@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.client.entities.zombie;
+package net.tearpelato.falldrop_backport.entity.world.level.entities.zombie;
 
 import com.google.common.annotations.VisibleForTesting;
 import net.minecraft.core.component.DataComponents;

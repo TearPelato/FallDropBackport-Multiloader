@@ -171,6 +171,13 @@ public class FabricRegistryDataProvider extends FabricDynamicRegistryProvider {
                 placedFeatures.getOrThrow(ModPlacedFeatures.ICE_CAVE_ORE_GRAVEL).value());
 
 
+        entries.add(ModPlacedFeatures.RED_POPLAR_CHECKED,
+                placedFeatures.getOrThrow(ModPlacedFeatures.RED_POPLAR_CHECKED).value());
+        entries.add(ModPlacedFeatures.ORANGE_POPLAR_CHECKED,
+                placedFeatures.getOrThrow(ModPlacedFeatures.ORANGE_POPLAR_CHECKED).value());
+        entries.add(ModPlacedFeatures.YELLOW_POPLAR_CHECKED,
+                placedFeatures.getOrThrow(ModPlacedFeatures.YELLOW_POPLAR_CHECKED).value());
+
         HolderLookup.RegistryLookup<Biome> biomes =
                 registries.lookupOrThrow(Registries.BIOME);
         entries.add(ModBiomes.DAPPLED_FOREST,

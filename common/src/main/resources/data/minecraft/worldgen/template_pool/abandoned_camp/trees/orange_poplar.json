@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:feature_pool_element",
-        "feature": "minecraft:orange_poplar",
+        "feature": "minecraft:orange_poplar_checked",
         "projection": "rigid"
       },
       "weight": 1

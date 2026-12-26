@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.tearpelato.falldrop_backport.Constants;
 import net.tearpelato.falldrop_backport.client.item.ExplorerMapItemModel;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +18,13 @@ public class ItemModelResolverMixin {
     @WrapOperation(method = "appendItemLayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;"))
     @SuppressWarnings("unchecked")
     private <T> T useExplorerMapModel(ItemStack stack, DataComponentType<? extends T> component, Operation<T> original) {
-        if (stack.is(Items.FILLED_MAP) && component == DataComponents.ITEM_MODEL && !stack.has(DataComponents.CUSTOM_MODEL_DATA)) return (T) ExplorerMapItemModel.TYPE;
-        else return original.call(stack, component);
+        T value = original.call(stack, component);
+        if (component == DataComponents.ITEM_MODEL
+                && stack.is(Items.FILLED_MAP)
+                && Constants.vanilla("filled_map").equals(value)
+                && !stack.has(DataComponents.CUSTOM_MODEL_DATA)) {
+            return (T) ExplorerMapItemModel.TYPE;
+        }
+        return value;
     }
 }

@@ -4,7 +4,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.tearpelato.falldrop_backport.entity.renderer.CushionRenderState;
+import net.tearpelato.falldrop_backport.entity.client.renderer.CushionRenderState;
 
 public class CushionModel extends EntityModel<CushionRenderState> {
     public CushionModel(final ModelPart root) {

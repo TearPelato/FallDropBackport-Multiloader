@@ -13,7 +13,7 @@
     "MapItemSavedDataMixin",
     "NoiseBasedChunkGeneratorMixin",
     "SurfaceContextMixin",
-    "SurfaceRulesContextAccessor"
+    "ZombieMixin"
   ],
   "client": [
     "ItemModelResolverMixin",
