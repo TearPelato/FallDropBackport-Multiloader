@@ -251,7 +251,7 @@ public class ModBlocks {
                     .setId(ResourceKey.create(Registries.BLOCK, Constants.vanilla("potted_poplar_sapling")))
                     .noOcclusion().instabreak().pushReaction(PushReaction.DESTROY)));
 
-    public static final ObjectRegistries<StrawBedBlock> STRAW_BED = ObjectRegistries.registerCustom(BuiltInRegistries.BLOCK, Constants.vanilla("straw_bed"),
+    public static final ObjectRegistries<Block> STRAW_BED = ObjectRegistries.registerCustom(BuiltInRegistries.BLOCK, Constants.vanilla("straw_bed"),
             () -> new StrawBedBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, Constants.vanilla("straw_bed")))
                     .strength(0.2f).noOcclusion().sound(ModSounds.STRAW_BED.get())));

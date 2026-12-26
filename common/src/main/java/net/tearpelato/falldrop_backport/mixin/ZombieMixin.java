@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.ConversionParams;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.storage.ValueInput;
@@ -30,8 +31,8 @@ public abstract class ZombieMixin {
         if (!(self.level() instanceof ServerLevel) || !self.isAlive() || self.isNoAi()) return;
 
         EntityType<?> type = self.getType();
-        boolean isZombie = type == EntityType.ZOMBIE;
-        if (!isZombie && type != EntityType.HUSK && type != EntityType.DROWNED) return;
+        boolean isZombie = type == EntityTypes.ZOMBIE;
+        if (!isZombie && type != EntityTypes.HUSK && type != EntityTypes.DROWNED) return;
 
         if (!self.isInPowderSnow || falldrop$wearsLeather(self)) {
             falldrop$powderSnowTime = 0;
@@ -47,7 +48,7 @@ public abstract class ZombieMixin {
                     converted -> {});
         } else {
             self.convertTo(
-                    EntityType.ZOMBIE,
+                    EntityTypes.ZOMBIE,
                     ConversionParams.single(self, true, true),
                     converted -> {});
         }

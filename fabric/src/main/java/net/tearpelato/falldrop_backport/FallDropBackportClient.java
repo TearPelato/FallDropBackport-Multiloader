@@ -11,7 +11,6 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.object.boat.BoatModel;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.ShelfRenderer;
@@ -27,7 +26,10 @@ import net.tearpelato.falldrop_backport.entity.client.model.CushionModel;
 import net.tearpelato.falldrop_backport.entity.client.model.FrostbiteModel;
 import net.tearpelato.falldrop_backport.entity.client.renderer.CushionRenderer;
 import net.tearpelato.falldrop_backport.entity.client.renderer.FrostbiteRenderer;
-import net.tearpelato.falldrop_backport.init.*;
+import net.tearpelato.falldrop_backport.init.ModBlockEntities;
+import net.tearpelato.falldrop_backport.init.ModEntities;
+import net.tearpelato.falldrop_backport.init.ModMenuTypes;
+import net.tearpelato.falldrop_backport.init.ModParticleTypes;
 import net.tearpelato.falldrop_backport.particle.FreezingParticle;
 import net.tearpelato.falldrop_backport.particle.PoplarParticles;
 
@@ -63,9 +65,6 @@ public class FallDropBackportClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.HANGING_SIGN.get(), HangingSignRenderer::new);
 
         MenuScreens.register(ModMenuTypes.JUKEBOX_MENU.get(), JukeboxScreen::new);
-
-        Sheets.createSignSprite(ModWoodType.POPLAR);
-        Sheets.createHangingSignSprite(ModWoodType.POPLAR);
 
 
     }
