@@ -44,6 +44,13 @@
     "minecraft:polished_calcite_brick_slab",
     "minecraft:polished_calcite_brick_stairs",
     "minecraft:polished_calcite_brick_wall",
-    "minecraft:chiseled_soulshale"
+    "minecraft:chiseled_soulshale",
+    "minecraft:packed_ice_bricks",
+    "minecraft:packed_ice_brick_stairs",
+    "minecraft:packed_ice_brick_slab",
+    "minecraft:packed_ice_brick_wall",
+    "minecraft:ice_crystal",
+    "minecraft:icicle",
+    "minecraft:brittle_ice"
   ]
 }

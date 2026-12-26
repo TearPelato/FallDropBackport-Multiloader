@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.renderer;
+package net.tearpelato.falldrop_backport.entity.client.renderer;
 
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.core.Direction;

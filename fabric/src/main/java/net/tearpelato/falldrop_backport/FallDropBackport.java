@@ -1,7 +1,9 @@
 package net.tearpelato.falldrop_backport;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
+import net.tearpelato.falldrop_backport.entity.world.level.entities.zombie.Frostbite;
 import net.tearpelato.falldrop_backport.fabric.init.*;
 import net.tearpelato.falldrop_backport.init.*;
 import terrablender.api.TerraBlenderApi;
@@ -40,6 +42,7 @@ public class FallDropBackport implements ModInitializer, TerraBlenderApi {
         ModFuels.init();
         ModPotionsRecipes.init();
         ModLootTableModifiers.init();
+        FabricDefaultAttributeRegistry.register(ModEntities.FROSTBITE.get(), Frostbite.createAttributes());
     }
 
     @Override

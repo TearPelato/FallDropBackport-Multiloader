@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.renderer;
+package net.tearpelato.falldrop_backport.entity.client.renderer;
 
 import net.minecraft.client.model.monster.zombie.ZombieModel;
 import net.minecraft.client.renderer.entity.AbstractZombieRenderer;
@@ -10,7 +10,7 @@ import net.tearpelato.falldrop_backport.entity.client.model.BabyFrostbiteModel;
 import net.tearpelato.falldrop_backport.entity.client.model.FrostbiteModel;
 import net.tearpelato.falldrop_backport.entity.client.model.FrostbiteOuterLayer;
 import net.tearpelato.falldrop_backport.entity.client.ModModelLayerLocations;
-import net.tearpelato.falldrop_backport.entity.client.entities.zombie.Frostbite;
+import net.tearpelato.falldrop_backport.entity.world.level.entities.zombie.Frostbite;
 
 public class FrostbiteRenderer extends AbstractZombieRenderer<Frostbite, ZombieRenderState, ZombieModel<ZombieRenderState>> {
     private static final Identifier FROSTBITE_LOCATION = Identifier.withDefaultNamespace("textures/entity/zombie/frostbite.png");

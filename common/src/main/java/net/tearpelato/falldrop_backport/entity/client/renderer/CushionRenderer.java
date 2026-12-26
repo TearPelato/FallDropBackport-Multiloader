@@ -1,4 +1,4 @@
-package net.tearpelato.falldrop_backport.entity.renderer;
+package net.tearpelato.falldrop_backport.entity.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -14,7 +14,7 @@ import net.minecraft.world.item.DyeColor;
 import net.tearpelato.falldrop_backport.Constants;
 import net.tearpelato.falldrop_backport.entity.client.model.CushionModel;
 import net.tearpelato.falldrop_backport.entity.client.ModModelLayerLocations;
-import net.tearpelato.falldrop_backport.entity.client.entities.misc.Cushion;
+import net.tearpelato.falldrop_backport.entity.world.level.entities.misc.Cushion;
 
 import java.util.EnumMap;
 

@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:feature_pool_element",
-        "feature": "minecraft:yellow_poplar",
+        "feature": "minecraft:yellow_poplar_checked",
         "projection": "rigid"
       },
       "weight": 1

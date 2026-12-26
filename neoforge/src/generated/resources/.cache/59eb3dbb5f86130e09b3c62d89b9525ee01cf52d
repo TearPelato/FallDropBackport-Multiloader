@@ -1,4 +1,4 @@
-// 26.1.2	2026-11-21T17:16:48.6586496	Loot Tables
+// 26.1.2	2026-12-25T11:28:23.654429	Loot Tables
 7385d356257562d1c41502b38c311d04edfcb1cf data/minecraft/loot_table/blocks/black_concrete_slab.json
 fe4d3af49e614d177bf04ceb08767dcbb1434019 data/minecraft/loot_table/blocks/black_concrete_stairs.json
 f0233c6a4e76ea7838e39b521616c883712fe536 data/minecraft/loot_table/blocks/black_wool_slab.json
@@ -7,7 +7,7 @@ a4707e0f260217b0cccb6ae51c3b3776848ede8e data/minecraft/loot_table/blocks/black_
 6569c7e9cd19a2070d7f8245491c187ad01b7a86 data/minecraft/loot_table/blocks/blue_concrete_stairs.json
 00b580f2e189f520da1e2965461700a37c458971 data/minecraft/loot_table/blocks/blue_wool_slab.json
 e0cf5e4cd48f667e3728761443a92cd3d0505151 data/minecraft/loot_table/blocks/blue_wool_stairs.json
-659fdeb3867aef4c9342ced855729cffba0892e0 data/minecraft/loot_table/blocks/brittle_ice.json
+eadfad919ee4dd9c644dda5f42d6661fd3c1ecce data/minecraft/loot_table/blocks/brittle_ice.json
 186e5d0c96917c17268b7cc5e26db78a2e151edf data/minecraft/loot_table/blocks/brown_concrete_slab.json
 4342e8bed3516164a42bf7ab3bc0461361e82600 data/minecraft/loot_table/blocks/brown_concrete_stairs.json
 243fbfb04e4ca485307e70a6731e389556873b9b data/minecraft/loot_table/blocks/brown_wool_slab.json

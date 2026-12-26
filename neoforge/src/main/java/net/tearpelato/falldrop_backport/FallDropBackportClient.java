@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -28,16 +27,13 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer;
 import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
-import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.tearpelato.falldrop_backport.client.item.ExplorerMapItemModel;
 import net.tearpelato.falldrop_backport.client.jukebox.container.JukeboxScreen;
 import net.tearpelato.falldrop_backport.entity.client.model.CushionModel;
 import net.tearpelato.falldrop_backport.entity.client.model.FrostbiteModel;
 import net.tearpelato.falldrop_backport.entity.client.ModModelLayerLocations;
-import net.tearpelato.falldrop_backport.entity.client.entities.zombie.Frostbite;
-import net.tearpelato.falldrop_backport.entity.renderer.CushionRenderer;
-import net.tearpelato.falldrop_backport.entity.renderer.FrostbiteRenderer;
+import net.tearpelato.falldrop_backport.entity.client.renderer.CushionRenderer;
+import net.tearpelato.falldrop_backport.entity.client.renderer.FrostbiteRenderer;
 import net.tearpelato.falldrop_backport.init.*;
 import net.tearpelato.falldrop_backport.particle.FreezingParticle;
 import net.tearpelato.falldrop_backport.particle.PoplarParticles;
@@ -105,11 +101,6 @@ public class FallDropBackportClient {
     }
 
     @SubscribeEvent
-    public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent event) {
-        event.getBuilder().addMix(Potions.AWKWARD, ModItems.ICE_BALL.get(), ModPotions.FREEZING.holder());
-    }
-
-    @SubscribeEvent
     public static void registerMapDecorationRenderers(RegisterMapDecorationRenderersEvent event) {
         event.register(ModMapDecorationTypes.ABANDONED_CAMP.holder().value(), new IMapDecorationRenderer() {
             @Override
@@ -118,11 +109,6 @@ public class FallDropBackportClient {
                 return false;
             }
         });
-    }
-
-    @SubscribeEvent
-    public static void registerEntityAttributes(EntityAttributeCreationEvent event) {
-        event.put(ModEntities.FROSTBITE.get(), Frostbite.createAttributes().build());
     }
 
 }

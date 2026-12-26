@@ -80,9 +80,23 @@ public class CommonBlockTagsProvider extends IntrinsicHolderTagsProvider<Block> 
                 .add(ModBlocks.POLISHED_CALCITE_BRICK_SLAB.get())
                 .add(ModBlocks.POLISHED_CALCITE_BRICK_STAIRS.get())
                 .add(ModBlocks.POLISHED_CALCITE_BRICK_WALL.get())
-                .add(ModBlocks.CHISELED_SOULSHALE.get());
+                .add(ModBlocks.CHISELED_SOULSHALE.get())
+                .add(ModBlocks.PACKED_ICE_BRICKS.get())
+                .add(ModBlocks.PACKED_ICE_BRICK_STAIRS.get())
+                .add(ModBlocks.PACKED_ICE_BRICK_SLAB.get())
+                .add(ModBlocks.PACKED_ICE_BRICK_WALL.get())
+                .add(ModBlocks.ICE_CRYSTAL.get())
+                .add(ModBlocks.ICICLE.get())
+                .add(ModBlocks.BRITTLE_ICE.get())
+        ;
 
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.STRAW_BED.get());
+
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.SNOW_BRICKS.get())
+                .add(ModBlocks.SNOW_BRICK_STAIRS.get())
+                .add(ModBlocks.SNOW_BRICK_SLAB.get())
+                .add(ModBlocks.SNOW_BRICK_WALL.get());
 
         tag(BlockTags.LOGS)
                 .add(ModBlocks.POPLAR_LOG.get())

@@ -12,7 +12,8 @@
     "LivingEntityMixin",
     "MapItemSavedDataMixin",
     "NoiseBasedChunkGeneratorMixin",
-    "SurfaceContextMixin"
+    "SurfaceContextMixin",
+    "ZombieMixin"
   ],
   "client": [
     "ItemModelResolverMixin",

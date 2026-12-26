@@ -62,7 +62,12 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ICE_CREVASSE = registerKey("ice_crevasse");
     public static final ResourceKey<PlacedFeature> ICICLE_CLUSTER = registerKey("icicle_cluster");
     public static final ResourceKey<PlacedFeature> LARGE_ICICLE = registerKey("large_icicle");
-    
+
+    public static final ResourceKey<PlacedFeature> RED_POPLAR_CHECKED = registerKey("red_poplar_checked");
+    public static final ResourceKey<PlacedFeature> YELLOW_POPLAR_CHECKED = registerKey("yellow_poplar_checked");
+    public static final ResourceKey<PlacedFeature> ORANGE_POPLAR_CHECKED = registerKey("orange_poplar_checked");
+
+
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
@@ -82,7 +87,7 @@ public class ModPlacedFeatures {
                         ModBlocks.POPLAR_SAPLING.get()));
 
         register(context, FALLEN_POPLAR, configuredFeatures.getOrThrow(ModConfiguredFeatures.FALLEN_POPLAR),
-               List.of(new PlacementModifier[]{PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get())}));
+                List.of(new PlacementModifier[]{PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get())}));
 
         register(context, SHELF_MUSHROOM, configuredFeatures.getOrThrow(ModConfiguredFeatures.SHELF_MUSHROOM),
                 List.of(              CountPlacement.of(1),
@@ -104,11 +109,20 @@ public class ModPlacedFeatures {
                         PlacementUtils.HEIGHTMAP_NO_LEAVES,
                         BiomeFilter.biome()));
 
-    register(context, BROWN_MUSHROOM_DAPPLED_FOREST, configuredFeatures.getOrThrow(VegetationFeatures.BROWN_MUSHROOM), VegetationPlacementsUtils.getMushroomPlacement(2, (PlacementModifier)null));
+        register(context, BROWN_MUSHROOM_DAPPLED_FOREST, configuredFeatures.getOrThrow(VegetationFeatures.BROWN_MUSHROOM), VegetationPlacementsUtils.getMushroomPlacement(2, (PlacementModifier)null));
 
         register(context, BAMBOO_IN_STRUCTURE,
                 configuredFeatures.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.vanilla("bamboo_no_podzol"))),
                 List.of(BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)));
+
+        register(context, RED_POPLAR_CHECKED, configuredFeatures.getOrThrow(ModConfiguredFeatures.RED_POPLAR_LEAF_LITTER),
+                List.of(PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get())));
+
+        register(context, YELLOW_POPLAR_CHECKED, configuredFeatures.getOrThrow(ModConfiguredFeatures.YELLOW_POPLAR_LEAF_LITTER),
+                List.of(PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get())));
+
+        register(context, ORANGE_POPLAR_CHECKED, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORANGE_POPLAR_LEAF_LITTER),
+                List.of(PlacementUtils.filteredByBlockSurvival(ModBlocks.POPLAR_SAPLING.get())));
 
 
         List<PlacementModifier> oreCoalUpperModifiers = commonOrePlacement(30,
@@ -170,34 +184,34 @@ public class ModPlacedFeatures {
                 HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.top()));
 
 
-   register(context, SNOW_LAYERS, configuredFeatures.getOrThrow(ModConfiguredFeatures.SNOW_LAYER), List.of(new PlacementModifier[]{CountPlacement.of(UniformInt.of(16, 24)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, CountPlacement.of(32), RandomOffsetPlacement.ofTriangle(4, 0), EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 32), RandomOffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome()}));
-   register(context, ICE_CRYSTALS, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CRYSTAL), List.of(new PlacementModifier[]{CountPlacement.of(UniformInt.of(48, 64)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, CountPlacement.of(2), RandomOffsetPlacement.ofTriangle(2, 0), EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesBlocks(new Block[]{Blocks.PACKED_ICE}), BlockPredicate.ONLY_IN_AIR_PREDICATE, 32), RandomOffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome()}));
-   register(context, LARGE_ICICLE, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_ICICLE), List.of( new PlacementModifier[]{CountPlacement.of(UniformInt.of(48, 64)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome()}));
-   register(context, ICE_CREVASSE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CREVASSE), List.of(new PlacementModifier[]{CountPlacement.of(ConstantInt.of(16)), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(24), VerticalAnchor.belowTop(64)), EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesTag(ModTags.Blocks.ICE_CREVASSE_REPLACEABLES), BlockPredicate.ONLY_IN_AIR_PREDICATE, 8), BiomeFilter.biome()}));
-   register(context, ICICLE_CLUSTER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICICLE_CLUSTER), List.of(new PlacementModifier[]{CountPlacement.of(UniformInt.of(24, 64)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome()}));
+        register(context, SNOW_LAYERS, configuredFeatures.getOrThrow(ModConfiguredFeatures.SNOW_LAYER), List.of(new PlacementModifier[]{CountPlacement.of(UniformInt.of(16, 24)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, CountPlacement.of(32), RandomOffsetPlacement.ofTriangle(4, 0), EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.ONLY_IN_AIR_PREDICATE, 32), RandomOffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome()}));
+        register(context, ICE_CRYSTALS, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CRYSTAL), List.of(new PlacementModifier[]{CountPlacement.of(UniformInt.of(48, 64)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, CountPlacement.of(2), RandomOffsetPlacement.ofTriangle(2, 0), EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesBlocks(new Block[]{Blocks.PACKED_ICE}), BlockPredicate.ONLY_IN_AIR_PREDICATE, 32), RandomOffsetPlacement.vertical(ConstantInt.of(1)), BiomeFilter.biome()}));
+        register(context, LARGE_ICICLE, configuredFeatures.getOrThrow(ModConfiguredFeatures.LARGE_ICICLE), List.of( new PlacementModifier[]{CountPlacement.of(UniformInt.of(48, 64)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome()}));
+        register(context, ICE_CREVASSE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CREVASSE), List.of(new PlacementModifier[]{CountPlacement.of(ConstantInt.of(16)), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(24), VerticalAnchor.belowTop(64)), EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.matchesTag(ModTags.Blocks.ICE_CREVASSE_REPLACEABLES), BlockPredicate.ONLY_IN_AIR_PREDICATE, 8), BiomeFilter.biome()}));
+        register(context, ICICLE_CLUSTER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICICLE_CLUSTER), List.of(new PlacementModifier[]{CountPlacement.of(UniformInt.of(24, 64)), InSquarePlacement.spread(), PlacementUtils.RANGE_BOTTOM_TO_MAX_TERRAIN_HEIGHT, BiomeFilter.biome()}));
 
 
-   register(context, ICE_CAVE_ORE_COAL_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_COAL), oreCoalUpperModifiers);
-   register(context, ICE_CAVE_ORE_COAL_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_COAL_BURIED), oreCoalLowerModifiers);
-   register(context, ICE_CAVE_ORE_COPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_COPPPER_SMALL), oreCopperModifiers);
-   register(context, ICE_CAVE_ORE_DIAMOND, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_SMALL), oreDiamondModifiers);
-   register(context, ICE_CAVE_ORE_DIAMOND_MEDIUM, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_MEDIUM), oreDiamondMediumModifiers);
-   register(context, ICE_CAVE_ORE_DIAMOND_LARGE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_LARGE), oreDiamondLargeModifiers);
-   register(context, ICE_CAVE_ORE_DIAMOND_BURIED, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_BURIED), oreDiamondBuriedModifiers);
-   register(context, ICE_CAVE_ORE_IRON_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_IRON), oreIronUpperModifiers);
-   register(context, ICE_CAVE_ORE_IRON_MIDDLE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_IRON), oreIronMiddleModifiers);
-   register(context, ICE_CAVE_ORE_IRON_SMALL, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_IRON_SMALL), oreIronSmallModifiers);
-   register(context, ICE_CAVE_ORE_GOLD, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_GOLD_BURIED), oreGoldModifiers);
-   register(context, ICE_CAVE_ORE_GOLD_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_GOLD_BURIED), oreGoldLowerModifiers);
-   register(context, ICE_CAVE_ORE_LAPIS, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_LAPIS), oreLapisModifiers);
-   register(context, ICE_CAVE_ORE_LAPIS_BURIED, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_LAPIS_BURIED), oreLapisBuriedModifiers);
-   register(context, ICE_CAVE_ORE_REDSTONE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_REDSTONE), oreRedstoneModifiers);
-   register(context, ICE_CAVE_ORE_REDSTONE_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_REDSTONE), oreRedstoneLowerModifiers);
-   register(context, ICE_CAVE_ORE_ANDESITE_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_ANDESITE), depositUpperModifiers);
-   register(context, ICE_CAVE_ORE_ANDESITE_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_ANDESITE), depositLowerModifiers);
-   register(context, ICE_CAVE_ORE_DIORITE_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIORITE), depositUpperModifiers);
-   register(context, ICE_CAVE_ORE_DIORITE_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIORITE), depositLowerModifiers);
-   register(context, ICE_CAVE_ORE_GRAVEL, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_GRAVEL), gravelModifiers);
+        register(context, ICE_CAVE_ORE_COAL_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_COAL), oreCoalUpperModifiers);
+        register(context, ICE_CAVE_ORE_COAL_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_COAL_BURIED), oreCoalLowerModifiers);
+        register(context, ICE_CAVE_ORE_COPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_COPPPER_SMALL), oreCopperModifiers);
+        register(context, ICE_CAVE_ORE_DIAMOND, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_SMALL), oreDiamondModifiers);
+        register(context, ICE_CAVE_ORE_DIAMOND_MEDIUM, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_MEDIUM), oreDiamondMediumModifiers);
+        register(context, ICE_CAVE_ORE_DIAMOND_LARGE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_LARGE), oreDiamondLargeModifiers);
+        register(context, ICE_CAVE_ORE_DIAMOND_BURIED, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIAMOND_BURIED), oreDiamondBuriedModifiers);
+        register(context, ICE_CAVE_ORE_IRON_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_IRON), oreIronUpperModifiers);
+        register(context, ICE_CAVE_ORE_IRON_MIDDLE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_IRON), oreIronMiddleModifiers);
+        register(context, ICE_CAVE_ORE_IRON_SMALL, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_IRON_SMALL), oreIronSmallModifiers);
+        register(context, ICE_CAVE_ORE_GOLD, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_GOLD_BURIED), oreGoldModifiers);
+        register(context, ICE_CAVE_ORE_GOLD_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_GOLD_BURIED), oreGoldLowerModifiers);
+        register(context, ICE_CAVE_ORE_LAPIS, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_LAPIS), oreLapisModifiers);
+        register(context, ICE_CAVE_ORE_LAPIS_BURIED, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_LAPIS_BURIED), oreLapisBuriedModifiers);
+        register(context, ICE_CAVE_ORE_REDSTONE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_REDSTONE), oreRedstoneModifiers);
+        register(context, ICE_CAVE_ORE_REDSTONE_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_REDSTONE), oreRedstoneLowerModifiers);
+        register(context, ICE_CAVE_ORE_ANDESITE_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_ANDESITE), depositUpperModifiers);
+        register(context, ICE_CAVE_ORE_ANDESITE_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_ANDESITE), depositLowerModifiers);
+        register(context, ICE_CAVE_ORE_DIORITE_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIORITE), depositUpperModifiers);
+        register(context, ICE_CAVE_ORE_DIORITE_LOWER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_DIORITE), depositLowerModifiers);
+        register(context, ICE_CAVE_ORE_GRAVEL, configuredFeatures.getOrThrow(ModConfiguredFeatures.ICE_CAVE_ORE_GRAVEL), gravelModifiers);
 
     }
 
